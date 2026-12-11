@@ -70,7 +70,7 @@
         box-shadow:0 2px 20px rgb(18, 143, 87);
         width:100%;
     }
-    #langs {
+    #langs, #overseas {
         border:2px solid white;
         width:100%;
         border-collapse:separate;
@@ -80,7 +80,7 @@
         background-color:white;
         font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     }
-    #langs th, #langs td {
+    #langs th, #langs td, #overseas th, #overseas td {
         padding:5px;
         border-bottom:2px solid white;
         border-right:2px solid white;
@@ -92,6 +92,11 @@
     #langs th {
         background-color:rgb(230, 20, 58);
         border:rgb(230, 20, 58);
+        border-bottom:2px solid white;
+    }
+     #overseas th {
+        background-color:rgb(18, 143, 87);
+        border:rgb(18, 143, 87);
         border-bottom:2px solid white;
     }
     #list {
@@ -280,7 +285,7 @@
         <td title="Click to copy text" id="area" style="cursor:pointer" onclick="copyarea()">10,186,000</td>
         <td title="Click to copy text" id="gdp" style="cursor:pointer" onclick="copygdp()">US $32.3Tr</td>
         <td title="Click to copy text" id="pop" style="cursor:pointer" onclick="copypop()">743,482,361</td>
-        <td id="cap">44 full, 3 partial</td>
+        <td style="cursor:pointer" onclick="copycap()" id="cap">44 full, 3 partial</td>
     </tr>
 
 </table>
@@ -289,16 +294,27 @@
         let country = document.getElementById('pagetitle').innerHTML;
         let data = document.getElementById('area').innerHTML;
         navigator.clipboard.writeText(country + `'s Area: ` + data + " km²");
+        alert("Text copied!");
     };
     function copygdp () {
         let country = document.getElementById('pagetitle').innerHTML;
         let data = document.getElementById('gdp').innerHTML;
         navigator.clipboard.writeText(country + `'s GDP: ` + data);
+        alert("Text copied!");
     };
      function copypop () {
         let country = document.getElementById('pagetitle').innerHTML;
         let data = document.getElementById('pop').innerHTML;
         navigator.clipboard.writeText(country + `'s Population: ` + data);
+        alert("Text copied!");
+    };
+    function copycap() {
+        if (document.getElementById('pagetitle').innerHTML != "Europe") {
+        let country = document.getElementById('pagetitle').innerHTML;
+        let data = document.getElementById('cap').innerHTML;
+        navigator.clipboard.writeText(data + " is the capital city of " + country);
+        alert("Text copied!");
+        };
     };
 </script>
 
@@ -602,16 +618,61 @@ SanMarino: "61",
 VaticanCity: "0.44"
     };
     let gdp = {
-        France: "3.60Tr",
-        UK: "4.26Tr",
-        Spain: "2.09Tr"
+        Russia: "US $2.86 trillion",
+Turkey: "$1.82 trillion",
+Germany: "$5.47 trillion",
+UK: "$4.27 trillion",
+France: "$3.55 trillion",
+Italy: "$2.7 trillion",
+Spain: "$2.09 trillion",
+Ukraine: "$229.41 billion",
+Poland: "$1.13 trillion",
+Romania: "$470.09 billion",
+Netherlands: "$1.42 trillion",
+Belgium: "$772.7 billion",
+Sweden: "$745.08 billion",
+Czechia: "$427.95 billion",
+Portugal: "$375.2 billion",
+Greece: "$304.63 billion",
+Hungary: "$265.91 billion",
+Austria: "$616.9 billion",
+Switzerland: "$1.14 trillion",
+Belarus: "$108.11 billion",
+Bulgaria: "$146.51 billion",
+Serbia: "$111.2 billion",
+Denmark: "$499.35 billion",
+Norway: "$651.71 billion",
+Finland: "$338.56 billion",
+Slovakia: "$167.06 billion",
+Ireland: "$709.97 billion",
+Croatia: "$115.92 billion",
+BosniaAndHerzegovina: "$37.26 billion",
+Moldova: "$22.22 billion",
+Lithuania: "$104.72 billion",
+Albania: "$32.77 billion",
+Slovenia: "$88.87 billion",
+Latvia: "$53.16 billion",
+NorthMacedonia: "$21.24 billion",
+Kosovo: "$14.2 billion",
+Cyprus: "$44.29 billion",
+Estonia: "$51.03 billion",
+Luxembourg: "$108.33 billion",
+Montenegro: "$10.12 billion",
+Malta: "$30.51 billion",
+Iceland: "$42.77 billion",
+IsleOfMan: "$7.58 billion",
+Andorra: "$4.92 billion",
+FaroeIslands: "$4.05 billion",
+Liechtenstein: "$9.59 billion",
+Monaco: "$11.13 billion",
+SanMarino: "$2.43 billion",
+VaticanCity: "N/A"
     };
     let info = {
-        France:
-        `France is one of the largest countries completely in Europe, and one of the most influential countries throughout world history, and even in the present. Its official language, French, is the official language of the second most number of countries, only after English, thanks to the enormous French colonial empire that France controlled over the past few centuries. Today, France has territory in 6 out of the 7 continents, therefore also making it the country spanning the most time zones in the world, beating <country onclick="getCountry('Russia')">Russia's</country> 11 with its 12. France is also home to the most iconic landmarks on the planet, like the Eiffel Tower in Paris, as well as the Louvre Museum, home to the Mona Lisa. France is currently the most visited country in the world, frequently getting about 100 million tourists annually, which is more than the country’s own population!`,
-        UK: 
-        `The United Kingdom is actually a country containing four separate, interdependent countries within it: England, Scotland, Wales, and Northern Ireland. Historically, the United Kingdom has arguably been the most influential country in the world, with a massive colonial empire spanning all 7 continents, and giving the world English, acting as a global lingua franca. The United Kingdom is a monarchy, with King Charles III currently on the throne. Several countries around the world are still constitutional monarchies with the king serving as the symbolic head of state. More countries (over 50) globally have gained independence from the United Kingdom than any other country, including massive countries like Canada, the United States, Australia, and India.`,
-
+        France: `France is one of the largest countries completely in Europe, and one of the most influential countries throughout world history, and even in the present. Its official language, French, is the official language of the second most number of countries, only after English, thanks to the enormous French colonial empire that France controlled over the past few centuries. Today, France has territory in 6 out of the 7 continents, therefore also making it the country spanning the most time zones in the world, beating <country onclick="getCountry('Russia')">Russia's</country> 11 with its 12. France is also home to the most iconic landmarks on the planet, like the Eiffel Tower in Paris, as well as the Louvre Museum, home to the Mona Lisa. France is currently the most visited country in the world, frequently getting about 100 million tourists annually, which is more than the country’s own population!`,
+        UK: `The United Kingdom is actually a country containing four separate, interdependent countries within it: England, Scotland, Wales, and Northern Ireland. Historically, the United Kingdom has arguably been the most influential country in the world, with a massive colonial empire spanning all 7 continents, and giving the world English, acting as a global lingua franca. The United Kingdom is a monarchy, with King Charles III currently on the throne. Several countries around the world are still constitutional monarchies with the king serving as the symbolic head of state. More countries (over 50) globally have gained independence from the United Kingdom than any other country, including massive countries like Canada, the United States, Australia, and India.`,
+        Germany: `Germany is the largest economy in Europe, and the third largest in the world, and the most populous country completely in Europe. It is also one of the most historically rich places in the world. The country has been ruled by several kingdoms, empires, and countries throughout history, before the uniting of East and West Germany in 1990, creating the Germany that exists today. Although historically, Germany is commonly known for its (mostly negative) roles in both World Wars, today, it is one of the economical hubs of the world, despite its economy and politics having been completely destroyed after the end of the Second World War. Germany is widely known for its automobile industry, birthing revolutionary automobile companies like Volkswagen, BMW, Mercedes-Benz, Audi, and many more. It excels in mechanical engineering and other technologies. Germany gave the world pioneering scientists like Albert Einstein, and great composers like Ludwig van Beethoven... and its variety of bread and beer!`,
+        Spain: `Spain is a very diverse country in southern Europe, along the shores of the Mediterranean sea, and almost touching Africa. Its official language, Spanish, is the official language of most of both the Americas, thanks to its huge colonial empire stretching across the continents after the discovery of the New World. In fact, it was the Spanish who sparked the Age of Discovery, with the well-known Christopher Columbus who accidentally sailed the Atlantic, commisioned by the Spanish. Today, Spain is well known for the stunning landscapes of Andalusia and its scenic Mediterranean shores, and its de facto national sport, soccer!`,
     };
     let pop = {
       Russia: "143,394,458",
@@ -830,16 +891,116 @@ SanMarino: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Flag_of_San
 VaticanCity: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flag_of_Vatican_City_%282023%E2%80%93present%29.svg/1280px-Flag_of_Vatican_City_%282023%E2%80%93present%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
     };
     let geo = {
-        UK:
-        `The United Kingdom consists of the four separate interdependent countries of England, Scotland, Wales, and Northern Ireland. Its territory is split across two main islands. The larger island, Great Britain, contains England, Wales, and Scotland. Meanwhile, Northern Ireland is located on the island of Ireland, which it shares with the <country onclick="getCountry('Ireland')">Republic of Ireland</country>. The UK also includes several overseas territories that span all 7 continents, and the 3 Crown Dependencies of Jersey, Guernsey, and Isle of Man. The country is located off the coast of mainland Europe, with its nearest mainland neighbours being <country onclick="getCountry('France')">France</country>, <country onclick="getCountry('Belgium')">Belgium</country>, and the <country onclick="getCountry('Netherlands')">Netherlands</country>. It has shores on the North Sea to the east, the English Channel to the south, and the Irish and Celtic seas, and the Atlantic Ocean to the west and southwest. The country's highest point is Ben Nevis, only 1343 metres high. The country contains regions of highlands and lowlands, with more rocky terrian toward the north in Scotland. Its most famous river is River Thames that flows through its capital, London. The carving of the Scottish Highlands by glacial erosion during the Ice Age left behind several lakes, including Loch Ness, known for the Loch Ness Monster in Scottish folklore. It is the largest British lake by volume, while Lough Neagh in Northern Ireland is the largest by surface area.`,
+        UK: `The United Kingdom consists of the four separate interdependent countries of England, Scotland, Wales, and Northern Ireland. Its territory is split across two main islands. The larger island, Great Britain, contains England, Wales, and Scotland. Meanwhile, Northern Ireland is located on the island of Ireland, which it shares with the <country onclick="getCountry('Ireland')">Republic of Ireland</country>. The UK also includes several overseas territories that span all 7 continents, and the 3 Crown Dependencies of Jersey, Guernsey, and Isle of Man. The country is located off the coast of mainland Europe, with its nearest mainland neighbours being <country onclick="getCountry('France')">France</country>, <country onclick="getCountry('Belgium')">Belgium</country>, and the <country onclick="getCountry('Netherlands')">Netherlands</country>. It has shores on the North Sea to the east, the English Channel to the south, and the Irish and Celtic seas, and the Atlantic Ocean to the west and southwest. The country's highest point is Ben Nevis, only 1343 metres high. The country contains regions of highlands and lowlands, with more rocky terrian toward the north in Scotland. Its most famous river is River Thames that flows through its capital, London. The carving of the Scottish Highlands by glacial erosion during the Ice Age left behind several lakes, including Loch Ness, known for the Loch Ness Monster in Scottish folklore. It is the largest British lake by volume, while Lough Neagh in Northern Ireland is the largest by surface area.`,
+        France: `France is the 3rd largest country in Europe by land area, located in Western Europe. It is bordered by <country onclick="getCountry('Belgium')">Belgium</country> to the north, <country onclick="getCountry('Germany')">Germany</country> and <country onclick="getCountry('Luxembourg')">Luxembourg</country> to the northeast, <country onclick="getCountry('Switzerland')">Switzerland</country> to the west, <country onclick="getCountry('Italy')">Italy</country> and <country onclick="getCountry('Monaco')">Monaco</country> to the southeast, and <country onclick="getCountry('Spain')">Spain</country> and <country onclick="getCountry('Andorra')">Andorra</country> to the southwest. Its southern shores, including the island of Corsica, are on the Mediterranean Sea, with the Bay of Biscay to its west and the English Channel to the northwest. Its borders resemble roughly the shape of a hexagon. Its southwestern border with Spain and Andorra are defined by the Pyrenees mountain range. The tallest peak in the country, however, is Mont Blanc, standing 4808 m in the French Alps. The interior of France is mostly flat plains, and ancient uplands and hills in the northern regions, including the Ardennes forest. Along its southern Mediterranean shore are scenic beaches and coastline, with major cities like Marseille and Nice. Apart from European France, the country has overseas territories all around the world, spanning 6 of the 7 continents. The most populated is the island of Réunion off the coast of Africa, while the largest by area is French Guiana in South America, through which it shares borders with Brazil and Suriname. French Guiana is also the most forested region in the world, with 96% forest cover. France also shares a tiny border with the <country onclick="getCountry('Netherlands')">Netherlands</country>, through the small Caribbean island of Sint Maarten / Saint Martin.
+        <br><br><details>
+            <summary style="font-weight:bold;font-size:20px;cursor:pointer;">Overseas Territories of France</summary>
+        <br><table id="overseas">
+            <tr>
+            <th>Territory</th>
+            <th>Continent / Location</th>
+            <th>Population (2023-2026)</th>
+            <th>Land Area (km²)</th>
+        </tr>
+        <tr>
+           <td style="font-weight:bold;">Réunion</td>
+           <td>Africa / Indian Ocean</td>
+           <td>910,985</td>
+           <td>2,504</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">Guadeloupe</td>
+            <td>North America / Caribbean Sea</td>
+            <td>382,586</td>
+            <td>1,628</td>
+        </tr>
+         <tr>
+           <td style="font-weight:bold;">Martinique</td>
+           <td>Africa / Indian Ocean</td>
+           <td>358,818</td>
+           <td>1,128</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">Mayotte</td>
+            <td>Africa / Mozambique Channel (Indian Ocean)</td>
+            <td>338,208</td>
+            <td>374</td>
+        </tr>
+         <tr>
+           <td style="font-weight:bold;">French Guiana</td>
+           <td>South America / Mainland</td>
+           <td>298,554</td>
+           <td>83,534</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">French Polynesia</td>
+            <td>Oceania / Pacific Ocean</td>
+            <td>279,515</td>
+            <td>3,521</td>
+        </tr>
+         <tr>
+           <td style="font-weight:bold;">New Caledonia</td>
+           <td>Oceania / Pacific Ocean</td>
+           <td>264,596</td>
+           <td>18,576</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">Saint Martin</td>
+            <td>North America / Caribbean Sea</td>
+            <td>31,160</td>
+            <td>53</td>
+        </tr>
+         <tr>
+           <td style="font-weight:bold;">Wallis and Futuna</td>
+           <td>Oceania / Pacific Ocean</td>
+           <td>	11,151</td>
+           <td>142</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">Saint Barthélemy</td>
+            <td>North America / Caribbean Sea</td>
+            <td>10,660</td>
+            <td>25</td>
+        </tr>
+         <tr>
+           <td style="font-weight:bold;">Saint Pierre and Miquelon</td>
+           <td>North America / Gulf of St. Lawrence (Atlantic Ocean)</td>
+           <td>5,819</td>
+           <td>242</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">French Southern and Antarctic Lands</td>
+            <td>Antarctica, Africa / Southern, Indian Ocean</td>
+            <td>0</td>
+            <td>439,665</td>
+        </tr>
+             <tr>
+            <td style="font-weight:bold;">Clipperton Island</td>
+            <td>North America / Pacific Ocean</td>
+            <td>0</td>
+            <td>2</td>
+        </tr>
+        </table>
+        <p style="font-size:12px;">Source: <a target="_blank" href="https://en.wikipedia.org/wiki/Overseas_France" style="color:rgb(36, 144, 245);text-decoration:underline dotted;font-weight:bold;">Wikipedia</a></p>
+        </details>`,
+        Germany: `Germany is mainly built upon the banks of the Rhine and Danube rivers, with most of its major cities following their paths. It is located in central-northern Europe, and borders the <country onclick="getCountry('Netherlands')">Netherlands</country>, <country onclick="getCountry('Belgium')">Belgium</country>, <country onclick="getCountry('Luxembourg')">Luxembourg</country>, and <country onclick="getCountry('France')">France</country> to is west, <country onclick="getCountry('Denmark')">Denmark</country> to the north, <country onclick="getCountry('Poland')">Poland</country> and <country onclick="getCountry('Czechia')">Czechia</country> to the east, and <country onclick="getCountry('Switzerland')">Switzerland</country> and <country onclick="getCountry('Austria')">Austria</country> to the south. Its 9 borders is the most of any country in mainland Europe. Its southern border is mostly defined by the Alps, a central European mountain range featuring one of the continent's tallest peaks. Its highest point, the Zugspitze, stands 2,962 m tall in the northern Alps. It also has a bit of coastline on the Baltic Sea and North Sea, to its northeast and northwest, respectively. The Rhine and Danube rivers are two of Germany's most imporant rivers, and a lot of its major cities are on one of the two rivers, or their tributaries. The two rivers, with canals running through them, form a continuous ship route from the Black sea to the North Sea. However, its largest city, Berlin, is surprisingly not on any of these rivers, but rather on a much smaller river, situatued inland on plains. Berlin started as a minor trading post in the 12th century, when it wasn't a big city. It grew after the rise of the kingdom of Prussia, which Berlin was the capital of, making it the largest and most important city in Germany.`,
+        Spain: `Spain is located on the Iberian Peninsula of southwestern Europe, which it shares with <country onclick="getCountry('Portugal')">Portugal</country>. It shares a border with Portugal to its west, <country onclick="getCountry('France')">France</country> and <country onclick="getCountry('Andorra')">Andorra</country> to its northeast, the <country onclick="getCountry('UK')">United Kingdom</country> through the British territory of Gibraltar, and Morocco by the Spanish exclaves of Ceuta and Melilla. Spain also borders Morocco through the tiny Peñón de Vélez de la Gomera exclave, which used to be an island before a thunderstorm in 1930 brought sand to the area and created a long, sandy isthmus connecting the island to the mainland of Morocco! Today, its border with Morocco is only 85 m long, making it the shortest single continuous border segment between any two countries. Other than that, the mainland of Africa is only separated from Spain by the narrow Strait of Gibraltar, making the area a natural trading route between Europe and Africa for millenia. Spain has coastline on the Mediterranean sea to its east, along with the Balearic Islands, and coastline on the Bay of Biscay to its north. It also has shores on the Atlantic Ocean with its short mainland coastline, and the territory of the Canary Islands off the coast of Africa. Spain's northern border with France and Andorra is defined by the Pyrenees, and another extraordinary border can be seen here. Pheasant Island, in the Bidasoa river, is an uninhabited island that switches between being part of France and Spain, for 6 months of the year each! The island is politically classified as a "condominium," which is a type of land with shared custody between multiple countries. It exists because of the signing of the Treaty of the Pyrenees: the treaty that ended a series of wars between France and Spain, for which Pheasant Island was the meeting ground for. The two sides agreed that the meeting ground would be shared between both the countries. The highest point in Spain is actually not on its mainland, but Mount Teide, standing 3715 m tall on Tenerife in the Canary Islands. The highest point on the mainland is Mulhacén, located in the Sierra Nevada range of Andalusia in Spain, which is about 250 m shorter than Mt. Teide. Andalusia is a massive, hilly and mountainous region covering southern Spain, a result of millions of years of continental collisions, and the location of the most scenic landscapes in the country.`,
     };
     let geoimg = {
         UK: "https://cdn.ama.ab.ca/amatravelinternal/articles/images/guide-to-scotland-social.jpg",
+        France: "https://media.timeout.com/images/106223554/750/562/image.jpg",
+        Germany: "https://alpaddict.com/wp-content/uploads/2020/04/Neuschwanstein.jpeg.webp",
+        Spain: "https://image.jimcdn.com/app/cms/image/transf/none/path/sa6549607c78f5c11/image/ic7eb6432b311105a/version/1585067309/best-places-to-visit-in-spain-ronda-copyright-sean-pavone-european-best-destinations.jpg", 
     };
     let topcities = {
         UK1: "London", UK2: "Birmingham", UK3: "Glasgow", UK4: "Leeds", UK5: "Liverpool", UK6: "Sheffield",
         UKimg1: "https://res.klook.com/image/upload/q_85/c_fill,w_750/v1769585090/nejeuwb5bss8odjiiigk.jpg", UKimg2: "https://www.kiwi.com/stories/images/media/87bacfcb81564481632b3c90d1e5865c591ba104fab41e44446c31084a621420.webp", UKimg3: "https://www.traverse-blog.com/wp-content/uploads/2023/10/Glasgow-University-Scotland-4.jpg", UKimg4: "https://cdn.sanity.io/images/nxpteyfv/goguides/0d5df4348f92b7fff2818e4fec4d55607da5bc9d-1600x1067.jpg", UKimg5: "https://historyuk.s3.eu-west-2.amazonaws.com/s3fs-public/2023-05/shutterstock_2079532492-min.jpg", UKimg6: "https://cdn.sanity.io/images/nxpteyfv/goguides/03a80ac4796a139c145f24cc630b1fcc8390c881-1600x1066.jpg",
-        
+        France1: "Paris", France2: "Marseille", France3: "Lyon", France4: "Toulouse", France5: "Nice", France6: "Nantes",
+        Franceimg1: "https://images.trvl-media.com/place/179898/3704ed84-95e3-4ec0-8de3-4f5eae2833f0.jpg", Franceimg2: "https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=400%2Cheight=265%2Cdpr=2/tour_img/3c2777be0b670aa038ee02b046f3656d5be2b924cdef0e28ba006879e57ced6c.png", Franceimg3: "https://s3.eu-west-1.amazonaws.com/ryo-prod-public-398019065442/public_visiter_lyon_en_3_jours_poster_en_31afabc08e.jpg", Franceimg4: "https://d2vbr83hnyiux1.cloudfront.net/image/975050285728/image_6gh0288gqt1vt0fkkid2eav656?auto=compress&format=auto&fit=crop&q=50&w=1200&h=800", Franceimg5: "https://images.ctfassets.net/i3kf1olze1gn/1ITrM0F1evQj3nGmG77x6N/92126253daad46b68c401ef17928f045/villefranche-sur-mer.jpg?q=55&w=640", Franceimg6: "https://cdn.sanity.io/images/nxpteyfv/goguides/f4cd44a211798af0056a301c3b0130c517eb481a-1600x1067.jpg?fp-x=0.5&fp-y=0.5&w=1360&q=75&fit=max&auto=format", 
+        Germany1: "Berlin", Germany2: "Hamburg", Germany3: "Munich (München)", Germany4: "Cologne (Köln)", Germany5: "Frankfurt am Main", Germany6: "Düsseldorf", 
+        Germanyimg1: "https://cdn.sanity.io/images/nxpteyfv/goguides/6d3cb0053385089b99a3dfa57b7177dc56397f51-1600x1066.jpg", Germanyimg2: "https://d11vyokdyewbcr.cloudfront.net/2246841_xlarge_762899ea.jpg", Germanyimg3: "https://cdn.sanity.io/images/nxpteyfv/goguides/ea1850d3d4149dd32578a202c0cf3907a873ca5c-1600x1066.jpg", Germanyimg4: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcNjCZwyAv1Fo52jNsIl6Xp_R7vVqEkyxDxsiIL8gcYYla_QuZEwrWLx6N&s=10", Germanyimg5: "https://www.foodandwine.com/thmb/EIVdN2vaPVpvbzHRPIyhXvxFcew=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/This-Popular-Layover-May-Become-Your-New-Favorite-European-Travel-Hub-FT-DGTL0726-Hero-1f25ab73560b4ad4bbdc40d6c71a828e.jpg", Germanyimg6: "https://cdn.sanity.io/images/nxpteyfv/goguides/9a5c3e9e97ea5b10591ffd4ae299b4faf13cc3d2-1600x1066.jpg", 
+        Spain1: "Madrid", Spain2: "Barcelona", Spain3: "Valencia", Spain4: "Zaragoza", Spain5: "Seville", Spain6: "Málaga", 
+        Spainimg1: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSRDORtPm4s2sb_IGU3xv9FnOoleuu16ikSS6t01xheGCHwrvS2VaIBx07&s=10", Spainimg2: "https://images.trvl-media.com/place/179992/69d617cb-f9bd-468b-a628-8f7052d9d96c.jpg", Spainimg3: "https://img.nh-hotels.net/8yYbq/aGoV8/original/Valencia_CAC.jpg?output-quality=70&resize=*:*&background-color=white", Spainimg4: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIuRbKcAmd_RIu1KVEFaNZSIec2N7aqgGH3uLesSOkSqGo-GYmlqGTyG0&s=10", Spainimg5: "https://espagnol-pas-a-pas.fr/wp-content/uploads/2026/09/decouvrir-seville.webp", Spainimg6: "https://cdn.sanity.io/images/nxpteyfv/goguides/951744a9e9169b74a43bce29220f076f62c10a12-1600x1066.jpg?fp-x=0.5&fp-y=0.5&w=1600&q=75&fit=max&auto=format", 
     };
     let etymology = {
         UK: `The name "United Kingdom" is a shortened form of the country's official name: <i>The United Kingdom of Great Britain and Northern Ireland</i>, which is in fact the longest official name of any country in the world. 
@@ -853,6 +1014,10 @@ VaticanCity: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flag_of_V
         The Welsh name for Wales is <i>Cymru</i>, which, in a more ancient Celtic language, meant <i>countrymen</i> or <i>compatriots</i>. Northern Ireland's name is self-explanatory, referring to the north-eastern region of the island of Ireland. 
         See more in the Etymology of <country onclick="getCountry('Ireland')">Ireland</country>.`,
         UKimg: "https://minio.la.utexas.edu/lrc-prod/2020/08/04/fSXMRYJbvxizcEodDJMsLh8CMhn4ABiN2p6bfjYb.png",
+        France: `The land that is today France was initially inhabited by <i>Celtic</i> tribes in ancient times. The Romans gave the Celtic territory the name <i>Gallia</i>, where we get the word <i>Gaul</i> from today, although the origins of where the word <i>Gallia</i> came from are unknown. After the Roman empire collapsed, several tribes tried to invade the territory where France lies today, but the only ones successful were the <i>Franks</i>, a Germanic tribe living along the Rhine river. The <i>Frankish Empire</i> spanned a lot more territory than today's France, especially during the reign of the famous Frankish king <i>Charlemagne</i> or <i>Charles the Great</i> (depicted in the image), known for uniting the tribes and kingdoms of Western Europe. The Romans used to call the Frankish tribes as <i>Francus</i>, and their land <i>Francia</i>. This soon evolved into old French as <i>France</i>. The word <i>Franc</i> also became synonymous word <i>freedom</i> later after the Frankish conquest of what is today France.`, 
+        Franceimg: "https://cdn.britannica.com/40/179840-138-F5220172/Charlemagne-Overview-reign-conquest-Saxons.jpg?w=800&h=450&c=crop",
+        Germany: `As for the name of most European countries, the English name <i>Germany</i> comes from the Romans. Prior to the Roman invasion of the land, what is today Germany was home to a number of tribes, whom the Romans called the <i>Germani</i>, and their land, <i>Germania</i>. The origins of the word <i>Germani</i> are debated, though a lot of linguists believe the term came from a <i>Gallic</i> language, a <i>Celtic</i> language spoken in what is today <country onclick="getCountry('France')">France</country> and <country onclick="getCountry('Belgium')">Belgium</country>. The word <i>Germania</i> came into modern English as <i>Germany</i>. However, the German word for their land is <i>Deutschland</i> (pronounced <i>doych-land</i>). This comes from the <i>Old High German</i> word <i>diutisc</i>, meaning <i>of the people</i>. The word <i>diutisc</i> comes from the word <i>diot</i>, meaning <i>folk</i> in the <i>West Frankish</i> language that was spoken in today's northern France by the <i>Franks</i>.`,
+        Germanyimg: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Imperium_Romanum_Germania.png/500px-Imperium_Romanum_Germania.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
     };
     let languages = {
         UK: `English is by far the most widely spoken language in the United Kingdom, especially in the country of England. Although the UK does not have a legally declared official language, English is the <i>de facto</i> language of the country. 
@@ -883,6 +1048,49 @@ VaticanCity: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flag_of_V
             <td>Un, Dau, Tri</td>
         </tr>`,
         UKimg: "https://www.britishbattles.com/wp-content/uploads/2016/11/img178-web.jpg",
+        France: `The official language of France is <i>French</i>, which is also the official language of the second-most number of countries, only second to English. This is thanks to the <i>French Colonial Empire</i> which spanned much of North America and Africa. In fact, the largest French-speaking city in the world is <i>Kinshasa</i>, the capital of the Democratic Republic of the Congo. Many of France's neighbouring countries also 
+        use French as their official language. French is a <i>Romance language</i> that originates from <i>Vulgar Latin</i>, whose name is misleading, as it refers to <i>Later Latin</i>, spoken mainly after the 3rd century. The most popular dialect of French was <i>Francien</i>, which became the official language of the region centuries ago, and soon replaced other dialects of French as the main language spoken in the country. After French spread to 
+        the rest of the world, it developed differently in different regions. Dialects like <i>Canadian/Quebecois French</i> formed, which is very similar to French spoken in France other than local slang and speech patterns. The language also went through <i>creolization</i> in some countries, like <i>Haïtian Creole</i>, or <i>Mauritian Creole</i>. The local language of <i>Corsican</i> is another language, a dialect of Italian, spoken on the island of <i>Corsica alongside French.`,
+        Francetable: `
+        <tr>
+            <th>English</th>
+            <th>French</th>
+            <th>Corsican</th>
+            <th>Haïtian Creole</th>
+            <th>Mauritian Creole</th>
+        </tr>
+        <tr>
+           <td>Hello</td>
+           <td>Bonjour</th>
+           <td>Bonghjornu</td>
+           <td>Bonjou</td>
+           <td>Bonzour</td>
+        </tr>
+        <tr>
+            <td>One, Two, Three</td>
+            <td>Un, Deux, Trois</td>
+            <td>Unu, Dui, Trè</td>
+            <td>En, De, Twa</td>
+            <td>Enn, De, Trwa</td>
+        </tr>
+        `,
+        Franceimg: "https://wise.com/imaginary-v2/f8cb5a1a10a1933a131e92ac18e398a8.jpg?width=1200",
+        Germany: `The official language of Germany is <i>German</i>, which is also the official language of most of the countries it borders, as well as one of the most spoken languages in the EU. More than 130 million people speak German worldwide. German is, obviously, a language from the <i>Germanic Language Family</i>, the same family as English. Compared to English grammar, German has a lot of similarities, but significant differences. The German language is well known to have words of extremely long length, and this is because of the way German works, in which one can combine any two words to form a new, composite word. The first accounts of Germanic Languages come from the Romans, when the Germanic Language Branch had barely begun, with only a few dialects. The main dialects of the language are High German, spoken mainly in the highlands of central and southern Germany, and Low German, spoken in the lowlands. A lot of English words come from, or are similar to German, although the languages are not intellegible. The only instance of a creolized German language is Unserdeutsch, a critically endangered language which birthed in northern New Guinea following the colonization of the land by Germany.`,
+        Germanytable: `
+        <tr>
+            <th>English</th>
+            <th>German</th>
+        </tr>
+        <tr>
+           <td>Hello</td>
+           <td>Hallo</th>
+        </tr>
+        <tr>
+            <td>One, Two, Three</td>
+            <td>Eins, Zwei, Drei</td>
+        </tr>
+        `,
+        Germanyimg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlUBlhWS0IKSZZ-xQFN1OhHMrdYOgEk-TMQFsEjuEbEyV8bdzXX5x6rPM&s=10",
     };
     let tohide;
     if (countryname == 'Cyprus') {
@@ -896,7 +1104,11 @@ VaticanCity: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flag_of_V
     }
 document.getElementById('pagetitle').innerHTML = names[countryname];
 document.getElementById('area').innerHTML = area[countryname];
-document.getElementById('gdp').innerHTML = "US $" + gdp[countryname];
+if (countryname == "VaticanCity") {
+document.getElementById('gdp').innerHTML = gdp[countryname];
+} else {
+document.getElementById('gdp').innerHTML = "US " + gdp[countryname];
+};
 document.getElementById('pop').innerHTML = pop[countryname];
 document.getElementById('capital').innerHTML = "Capital City";
 document.getElementById('cap').innerHTML = caps[countryname];
@@ -914,11 +1126,17 @@ document.getElementById('flags').innerHTML = `<td colspan="4"><img width="50%" s
 document.getElementById('geo').innerHTML = geo[countryname];
 document.getElementById('geoimg').setAttribute("src", geoimg[countryname]);
 document.getElementById('city1').innerHTML = topcities[countryname + "1"];
+document.getElementById('city1').style = "margin-top:5px";
 document.getElementById('city2').innerHTML = topcities[countryname + "2"];
+document.getElementById('city2').style = "margin-top:5px";
 document.getElementById('city3').innerHTML = topcities[countryname + "3"];
+document.getElementById('city3').style = "margin-top:5px";
 document.getElementById('city4').innerHTML = topcities[countryname + "4"];
+document.getElementById('city4').style = "margin-top:5px";
 document.getElementById('city5').innerHTML = topcities[countryname + "5"];
+document.getElementById('city5').style = "margin-top:5px";
 document.getElementById('city6').innerHTML = topcities[countryname + "6"];
+document.getElementById('city6').style = "margin-top:5px";
 document.getElementById('desc1').innerHTML = "";
 document.getElementById('desc2').innerHTML = "";
 document.getElementById('desc3').innerHTML = "";
@@ -959,7 +1177,6 @@ function back() {
 <div class="section">
 <h1 class="headings" style="color:white;"><b>Top Cities</b></h1>
 <div class="topcities" style="color:white;">
-   
     <div id="cities1" class="cities1">
         <img id="cityimg1" class="cityimgs" src="https://www.grayline.com/wp-content/uploads/2025/07/Blue-Mosque-1-scaled.jpg">
         <h3 id="city1">Istanbul</h3>
@@ -1006,6 +1223,8 @@ function back() {
         <th>Population (2026)</th>
         <th>Land Area</th>
         <th>Population Density</th>
+        <th>GDP (USD)</th>
+        <th>GDP Per Capita (USD)</th>
     </tr>
 </table>
 <p style="text-align:center;">*Russia: European west of the Ural Range | Turkey: European west of the Bosphorus, Dardanelles Straits, Sea of Marmara | Cyprus: Politically and Cultarally tied with Europe, Member of the EU</p>
@@ -1257,6 +1476,104 @@ function back() {
 46: "SanMarino",
 47: "VaticanCity"
     };
+    let gdppc = {
+        1: "$19,953",
+2: "$21,079",
+3: "$65,699",
+4: "$61,108",
+5: "$51,448",
+6: "$45,886",
+7: "$41,756",
+8: "$7,075",
+9: "$31,186",
+10: "$24,741",
+11: "$78,535",
+12: "$64,774",
+13: "$69,244",
+14: "$39,614",
+15: "$34,815",
+16: "$29,413",
+17: "$27,884",
+18: "$67,020",
+19: "$124,478",
+20: "$11,963",
+21: "$23,000",
+22: "$17,126",
+23: "$82,714",
+24: "$115,188",
+25: "$60,156",
+26: "$30,884",
+27: "$127,837",
+28: "$29,860",
+29: "$10,845",
+30: "$9,497",
+31: "$36,135",
+32: "$13,968",
+33: "$41,631",
+34: "$28,630",
+35: "$11,762",
+36: "$21,640",
+37: "$44,477",
+38: "$37,310",
+39: "$155,733",
+40: "$16,211",
+41: "$52,149",
+42: "$107,464",
+43: "$53,988",
+44: "$230,417",
+45: "$288,002",
+46: "$70,662",
+47: "N/A"
+    };
+    let gdp = {
+        1: "$2.86 trillion",
+2: "$1.82 trillion",
+3: "$5.47 trillion",
+4: "$4.27 trillion",
+5: "$3.55 trillion",
+6: "$2.7 trillion",
+7: "$2.09 trillion",
+8: "$229.41 billion",
+9: "$1.13 trillion",
+10: "$470.09 billion",
+11: "$1.42 trillion",
+12: "$772.7 billion",
+13: "$745.08 billion",
+14: "$427.95 billion",
+15: "$375.2 billion",
+16: "$304.63 billion",
+17: "$265.91 billion",
+18: "$616.9 billion",
+19: "$1.14 trillion",
+20: "$108.11 billion",
+21: "$146.51 billion",
+22: "$111.2 billion",
+23: "$499.35 billion",
+24: "$651.71 billion",
+25: "$338.56 billion",
+26: "$167.06 billion",
+27: "$709.97 billion",
+28: "$115.92 billion",
+29: "$37.26 billion",
+30: "$22.22 billion",
+31: "$104.72 billion",
+32: "$32.77 billion",
+33: "$88.87 billion",
+34: "$53.16 billion",
+35: "$21.24 billion",
+36: "$14.2 billion",
+37: "$44.29 billion",
+38: "$51.03 billion",
+39: "$108.33 billion",
+40: "$10.12 billion",
+41: "$30.51 billion",
+42: "$42.77 billion",
+43: "$4.92 billion",
+44: "$9.59 billion",
+45: "$11.13 billion",
+46: "$2.43 billion",
+47: "N/A"
+    };
     let tr = "";
     let i = 1;
     while (i < 48) {
@@ -1268,10 +1585,12 @@ function back() {
     let n = 1;
     while (n < 48) {
         document.getElementById(n).innerHTML = `<td>` + n + `</td>
-        <td id="names" onclick="getCountry('` + countrynames[n] + `')" style="text-align:left;cursor:pointer;" width="21%"><a href="#back" style="text-decoration:none;">` + names[n] + `</a></td>
-        <td width="26%">` + pop[n] + `</td>
-        <td width="26%">` + area[n] + ` km²</td>
-        <td width="26%">` + dens[n] + ` people/km²</td>`;
+        <td id="names" onclick="getCountry('` + countrynames[n] + `')" style="text-align:left;cursor:pointer;" width="19%"><a href="#back" style="text-decoration:none;">` + names[n] + `</a></td>
+        <td width="16%">` + pop[n] + `</td>
+        <td width="16%">` + area[n] + ` km²</td>
+        <td width="16%">` + dens[n] + ` people/km²</td>
+        <td width="16">` + gdp[n] + `</td>
+        <td width="16%">` + gdppc[n] + `</td>`;
         n++;
     };
 </script>
