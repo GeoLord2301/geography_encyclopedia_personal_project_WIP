@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+    <head>
+<title id="title">South America - Terranium</title>
+<link rel="icon" type="image/x-icon" href="/Favicon.svg">
+<style>
+    ul {
+        margin-left:0px;
+        margin-top:0px;
+        background-color:white;
+        overflow:hidden;
+        border-radius:100px;
+        padding:0;
+        position:sticky;
+        z-index:1000;
+        top:10px;
+        box-shadow:0 2px 20px rgb(18, 143, 87);
+    }
+    ul li{
+        float:left;
+        list-style-type:none;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        
+    }
+    ul li a {
+        text-decoration:none;
+    }
+    ul li a b {
+        padding-left:20px;
+        padding-right:20px;
+        padding-top:20px;
+        padding-bottom:20px;
+        color:rgb(5, 22, 72);
+        text-align:center;
+        font-size:20px;
+        display:block;
+    }
+    ul li a img {
+        padding-top:12px;
+        padding-left:20px;
+        padding-right:20px;
+        padding-bottom:0px;
+    }
+    ul li a b:hover {
+        background-color:rgb(18, 143, 87);
+        color:white;
+    }
+    th, td {
+        border-collapse:separate;
+        padding:30px;
+        border-radius:20px;
+        background-color:rgb(49, 53, 68);
+        color:white;
+        text-align:center;
+    }
+    th:hover, td:hover {
+        background-color:white;
+        color:rgb(35, 26, 70);
+    }
+    table {
+        border:3px solid white;
+        padding:10px;
+        border-radius:30px;
+        background-color:rgb(29, 36, 55);
+        margin-left:60px;
+        box-shadow:0 2px 20px rgb(18, 143, 87);
+    }
+    #cities {
+        border:3px solid white;
+        background-color:rgb(14, 18, 29);
+    }
+    #cities:hover {
+        border:3px solid white;
+        background-color:white;
+        color:rgb(14, 18, 29);
+    }
+   #link {
+        color:white;
+        text-decoration:none;
+    }
+    #link:hover {
+        color:rgb(53, 210, 0);
+        text-decoration:underline;
+        cursor:pointer;
+    }
+</style>
+    </head>
+    <body style="background-color:rgb(14, 18, 29);">
+<p id="top"></p>
+<ul>
+    <li title="Terranium"><a href="index.html"><img src="/Favicon.svg" height="40px" style="margin-left:7px;"></a></li>
+    <li title="Home"><a href="index.html"><b>Home</b></a></li>
+    <li title="About"><a href="about.html"><b>About</b></a></li>
+    <li title="Maps"><a href="map.html"><b>Maps</b></a></li>
+    <li title="News"><a href="news.html"><b>News</b></a></li>
+</ul>
+<img src="South America.svg" title="South America" usemap="#samerica" height="551px" style="float:right;margin-top:50px;margin-right:160px;">
+<map name="samerica">
+    <area shape="poly" style="cursor:pointer;" title="Brazil" coords="288,68,280,82,260,85,236,92,226,85,226,62,208,72,203,82,180,93,173,85,157,88,157,100,160,110,155,135,137,141,130,161,138,178,153,178,153,190,170,190,190,181,193,198,228,213,231,231,246,235,251,248,251,263,251,280,261,280,270,285,271,296,280,295,278,308,286,310,286,321,275,331,263,346,275,353,281,351,298,366,298,375,321,333,323,306,363,286,380,260,383,206,408,171,405,145,386,138,370,125,346,120,315,107,298,88" onclick="getCountry('Brazil')">
+    <area shape="poly" style="cursor:pointer;" title="Peru" onclick="getCountry('Peru')" coords="82,128,73,137,75,150,83,153,103,191,115,206,115,215,125,225,152,241,162,250,165,248,165,245,167,243,165,240,170,233,167,228,165,221,168,215,167,205,168,203,162,190,153,190,155,176,148,181,143,181,140,178,135,176,137,171,130,161,135,153,137,141,143,138,153,135,155,135,153,132,150,132,155,122,150,120,143,118,133,120,133,115,128,112,123,105,118,102,118,110,112,118,98,123,93,138,92,141,88,140,87,137,82,137,80,133,83,132">
+    <area shape="poly" style="cursor:pointer;" title="Argentina" onclick="getCountry('Argentina')" coords="278,308,285,310,286,321,275,330,263,348,263,370,265,380,275,390,281,400,278,413,248,418,253,431,236,431,246,443,250,449,243,466,235,468,233,474,240,481,248,483,251,489,243,498,245,504,238,514,248,523,253,529,255,531,278,541,278,544,271,546,261,546,256,543,248,526,245,523,236,521,228,521,223,518,220,511,215,511,210,506,208,501,211,496,211,489,210,483,210,478,208,473,208,468,202,464,206,463,202,459,198,453,195,444,190,423,192,414,185,401,188,391,188,381,188,370,178,356,180,346,177,340,183,321,182,305,190,296,188,286,195,276,205,280,206,286,211,280,218,280,225,288,231,293,241,296,256,306,256,313,253,321,268,325,276,320">
+
+</map><br>
+<a id="back" onclick="back()" href="map.html" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;margin-left:60px;font-size:20px;text-decoration:none;">< Maps</a>
+<h1 id="continent" style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:60px;color:white;margin-left:60px;margin-top:20px"><b>South America</b></h1>
+
+<table style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+    <tr>
+        <th><b>Land Area (km2)</b></th>
+        <th>GDP</th>
+        <th>Population</th>
+        <th id="rank">Countries</th>
+    </tr>
+    <tr>
+        <td id="area">17,420,403</th>
+        <td id="gdp">US $32.3Tr</th>
+        <td id="pop">440,484,431</th>
+        <td id="num">12</th>
+    </tr>
+</table><br>
+<p id="info" style="font-size:18px;margin-left:60px;margin-right:800px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;"><abbr title="Europe">
+    <b>Europe</b></abbr> is the 6th largest continent by area, but one of the most significant continents on the planet. 
+    Over the past millenium, European countries have had an image of being colonizers, with the greatest colonial powers 
+    the world has ever seen, like the British, the French, the Spanish, and many others. <br>Europe has played an important
+role in world history, with great empires like the Romans and the Greeks in the past, and with the discovery of the "New World."
+It is also the birthplace of the industrial revolution, and has contributed to countless scientific breakthroughs with personalities
+like Sir Isaac Newton, Albert Einstein, and many others.</p><br><br><br><hr><br>
+<img src="https://www.travelandleisure.com/thmb/H5dJy0Io4SP3-eVtMjIap3__iRk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/TAL-bacharach-germany-BEAUTEURO0525-1e9642ff13c34bf4a9a6d9e04d8b0fe7.jpg" style="float:right;width:720px;margin-top:35px;margin-right:-8px;border-top-left-radius:400px;border-bottom-left-radius:400px;">
+<h1 style="margin-left:60px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Geology and Geography</h1>
+<p style="font-size:18px;margin-left:60px;margin-right:800px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+    Geologically, Europe is not a continent by itself. It sits on the western <abbr title="A landform with waterbodies bordering it on 3 sides"><b>peninsula</b></abbr> of the Eurasian tectonic plate, 
+    most of which is occupied by <a href="asia.html" style="color:white"><abbr title="Asia"><b>Asia</b></abbr></a>. Europe is often considered a separate 
+    continent because of the cultural and historical difference from Asia. The "continent" 
+    is separated from Asia by the Ural mountain range in Russia and Kazakhstan, the Caucasus mountains between Russia and Georgia, 
+    and separated from Africa across the Mediterranean Sea and the Strait of Gibraltar. The highest point in the continent, contrary 
+    to popular belief, is Mount Elbrus (Caucasus Range) on the Russia-Georgia border, at 5,642 m. However, the Caucasus range is divided
+    between Europe and Asia, and what continent Mount Elbrus belongs to is debatable. The tallest peak in Europe proper is often considered to be
+    Mont Blanc (French Alps), standing at 4,807 m. 
+    The most notable physical features on the European peninsula are the mountain ranges of the Alps, the Ural, the Caucasus, 
+    the Pyrenees, and the Carpathians, and the major rivers, some of them the Danube, the Rhine, and the continent's longest: 
+    the Volga river in Russia. The northern peninsula(s) of the continent, also known as the region of Scandinavia, is covered
+    by tundra and permafrost, whereas the southernmost regions along the Mediterranean coast are home to scenic, tropical-style 
+    beaches and islands, the largest being Sicily, and Sardinia (Italy), and the Balearic Islands (Spain).
+    
+    <br><br><br><br><p><br><hr>
+<script>
+
+function getCountry(countryname) {
+    let area = {
+        Brazil: "8,358,140",
+Colombia: "1,038,700",
+Argentina: "2,736,690",
+Peru: "1,279,996",
+Venezuela: "882,050",
+Chile: "743,812",
+Ecuador: "276,841",
+Bolivia: "1,083,301",
+Paraguay: "397,302",
+Uruguay: "175,015",
+Guyana: "196,849",
+Suriname: "156,000",
+FrenchGuiana: "83,534",
+FalklandIslands: "12,173"
+    };
+    let gdp = {
+        France: "3.60Tr",
+        UK: "4.26Tr",
+        Spain: "2.09Tr"
+    };
+    let info = {
+        France: "France is a diverse and historic country located in Western Europe, renowned globally for its rich culture, iconic landmarks, and world-class cuisine. From the bustling, romantic streets of its capital, Paris, to the sun-drenched lavender fields of Provence and the dramatic peaks of the French Alps, the nation offers a vast array of landscapes and experiences. As the world’s most visited country, it seamlessly blends deep-rooted historical significance—visible in its grand châteaux and museums like the Louvre—with a modern, leading role in international fashion, art, and philosophy."
+    }
+    let pop = {
+       Brazil: "213,562,666",
+Colombia: "53,936,226",
+Argentina: "46,003,734",
+Peru: "34,922,148",
+Venezuela: "28,633,711",
+Chile: "19,945,850",
+Ecuador: "18,444,506",
+Bolivia: "12,749,291",
+Paraguay: "7,095,279",
+Uruguay: "3,382,537",
+Guyana: "840,890",
+Suriname: "645,256",
+FrenchGuiana: "318,872",
+FalklandIslands: "3,465"
+    };
+
+document.getElementById('continent').innerHTML = countryname;
+document.getElementById('area').innerHTML = area[countryname];
+document.getElementById('gdp').innerHTML = "US $" + gdp[countryname];
+document.getElementById('pop').innerHTML = pop[countryname];
+document.getElementById('rank').innerHTML = "Rank (World)";
+document.getElementById('back').innerHTML = "< Maps < South America";
+document.getElementById('back').href = "";
+document.getElementById('info').innerHTML = info[countryname];
+document.getElementById('title').innerHTML = countryname + " - Terranium";
+}
+
+function back() {
+    if (document.getElementById('back').innerHTML == "< Maps < America") {
+        document.getElementById('back').getAttribute('href') = "";
+    } else {
+        document.getElementById('back').getAttribute('href') = "south america.html";
+    }
+}
+    let name =  document.getElementById('continent').innerHTML;
+    name = "Name: " + name;
+    document.getElementById('text').innerHTML = name;
+</script>
+
+<h1 style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;margin-left:60px;"><b>Top Cities</b></h1>
+<div style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+    <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87); float:left;border-radius:30px;padding:10px;margin-left:60px;">
+        <img src="https://visitrussia.com/assets/thumbnails/c8/c88ace4f8410d5d87abfd0cb6d68363e.jpg" width="230px" height="185px" style="border-radius:20px;">
+        <h3>Sao Paulo</h3>
+        <p>The capital city of Russia, and <br>the most populous city in Europe</p>
+    </div>
+    <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87);  margin-left:32px;float:left;border-radius:30px;padding:10px;">
+        <img src="https://www.grayline.com/wp-content/uploads/2025/07/Blue-Mosque-1-scaled.jpg" width="230px" height="185px" style="border-radius:20px;">
+        <h3>Buenos Aires</h3>
+        <p>The largest city in Turkey,<br>formerly known as Constantinople</p>
+    </div>
+     <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87);  margin-left:32px;float:left;border-radius:30px;padding:10px;">
+        <img src="https://res.klook.com/image/upload/q_85/c_fill,w_750/v1769585090/nejeuwb5bss8odjiiigk.jpg" width="230px" height="185px" style="border-radius:20px;">
+        <h3>Bogota</h3>
+        <p>The capital city of the <abbr title="The United Kingdom"><b><uk onclick="getCountry('UK')" style="cursor:pointer;">United<br>Kingdom</uk></b></abbr>, home to the famous Big Ben</p>
+    </div>
+     <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87);  margin-left:32px;float:left;border-radius:30px;padding:10px;">
+        <img src="https://www.franceguide.info/wp-content/uploads/sites/18/paris-tour-eiffel-panorama-hd.jpg" width="230px" height="185px" style="border-radius:20px;">
+        <h3>Lima</h3>
+        <p>The capital and largest city<br>of <abbr title="France"><b><france onclick="getCountry('France')" style="cursor:pointer;">France</france></b></abbr>, and one of the most<br>visited cities in the world.</p>
+    </div>
+     <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87);  float:right;border-radius:30px;padding:10px;margin-right:60px;">
+        <img src="https://cemjqsfu7xw4zjzp.public.blob.vercel-storage.com/content-images/madrid-panoramic-madrid-iconic-gran-via.jpg" width="230px" height="185px" style="border-radius:20px;">
+        <h3>Rio de Janeiro</h3>
+        <p>The capital city of <abbr title="Spain"><b><spain onclick="getCountry('Spain')" style="cursor:pointer;">Spain</spain></b></abbr><br>known for its diversity in<br>arts and culture</p>
+    </div>
+</div>
+<hr style="margin-top:447px;">
+<h1 style="margin-left:60px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">History</h1>
+<p style="font-size:18px;margin-left:60px;margin-right:900px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+
+</p>
+
+<div style="color:white;font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">    
+    <div style="margin-top:80px;float:left; padding:70px;width:242px;height:200px;margin-left:-10px;padding-top:10px;background-color:rgb(0, 0, 0);">
+    <h3><b>Contact Us:</b></h3>
+    <p><b>Email:</b><br><a id="link" href="mailto:vihaan.g.kamat@gmail.com" target="_blank">vihaan.g.kamat@gmail.com</a> </p>
+    <p><b>Address:</b><br><addr id="link">123 Main Street,<br>Toronto, ON<br>Canada</addr></p>
+    <p><b>Phone:</b><br><phonethingy id="link">(647) 123 4567</phonethingy></p>
+    </div>
+    <div style="margin-top:80px;float:left; padding:70px;width:242px;height:200px;padding-top:10px;background-color:rgb(0,0,0);">
+    <h3><b>Credits</b></h3>
+    <p>Maps: <a id="link" href="https://www.mapchart.net/" target="_blank">MapChart</a></p>
+    <p>Data and Stats: <a id="link" href="https://en.wikipedia.org/wiki/Main_Page" target="_blank">Wikipedia</a></p>
+    <p>Coding Platform: <a id="link" href="https://github.com/" target="_blank">GitHub</a> </p>
+    <p>and <a id="link" href="https://www.w3schools.com/" target="_blank">W3Schools</a> </p>
+    </div>
+    <div style="margin-top:80px;float:left; padding:70px;width:250px;height:200px;padding-top:10px;background-color:rgb(0,0,0);">
+        <h3><b>Social Media</b></h3>
+        <p>Facebook: <b id="link">@geoencyclopedia</b></p>
+        <p>Twitter/X: <b id="link">@geographyfacts</b></p>
+        <p>Instagram: <b id="link">@geoencyclopedia</b></p>
+    </div>
+    <div style="margin-top:80px;float:right; padding:70px;width:244px;margin-right:-8px;height:200px;padding-top:10px;background-color:rgb(0,0,0);">
+        <b>
+            <p id="link">Privacy Policy</p>
+            <p id="link">Terms and Conditions</p>
+            <p id="link">Terms of Use</p>
+            <p id="link">About Us</p>
+            <p id="link">Legal Info</p>
+        </b>
+    </div>
+</div>

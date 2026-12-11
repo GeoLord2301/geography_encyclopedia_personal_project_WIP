@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html>
+    <head>
+<title id="title">Asia - Terranium</title>
+<link rel="icon" type="image/x-icon" href="/Favicon.svg">
+<style>
+     ul {
+        margin-left:0px;
+        margin-top:0px;
+        background-color:white;
+        overflow:hidden;
+        border-radius:100px;
+        padding:0;
+        position:fixed;
+        z-index:1000;
+        top:10px;
+        box-shadow:0 2px 20px rgb(18, 143, 87);
+    }
+    ul li{
+        float:left;
+        list-style-type:none;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        
+    }
+    ul li a {
+        text-decoration:none;
+    }
+    ul li a b {
+        padding-left:20px;
+        padding-right:20px;
+        padding-top:20px;
+        padding-bottom:20px;
+        color:rgb(5, 22, 72);
+        text-align:center;
+        font-size:20px;
+        display:block;
+    }
+    ul li a img {
+        padding-top:12px;
+        padding-left:20px;
+        padding-right:20px;
+        padding-bottom:0px;
+    }
+    ul li a b:hover {
+        background-color:rgb(18, 143, 87);
+        color:white;
+    }
+    #top th, #top td {
+        border-collapse:separate;
+        padding:20px;
+        border-radius:15px;
+        background-color:rgb(49, 53, 68);
+        color:white;
+        text-align:center;
+        width:25%;
+        font-size:13px;
+    }
+    #top th:hover, #top td:hover {
+        background-color:white;
+        color:rgb(35, 26, 70);
+    }
+    #top {
+        border:3px solid white;
+        padding:10px;
+        border-radius:30px;
+        background-color:rgb(29, 36, 55);
+        box-shadow:0 2px 20px rgb(18, 143, 87);
+        width:100%;
+    }
+    #list {
+        border:2px solid white;
+        border-collapse:separate;
+        border-spacing:0;
+        overflow:hidden;
+        border-radius:10px;
+        background-color:white;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+    #list th, #list td {
+        padding:10px;
+        border-bottom:1px solid white;
+        border-right:1px solid white;
+        color:white;
+        text-align:center;
+        background-color:rgb(14, 18, 29);
+        font-size:20px;
+    }
+    #list th {
+        background-color:rgb(18, 143, 87);
+        border:rgb(18, 143, 87);
+        border-bottom:1px solid white;
+    }
+    #names:hover {
+        background-color:rgb(18, 143, 87);
+        color:white;
+        font-weight:bold;
+        text-decoration:underline dotted;
+    }
+    .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
+        border:3px solid white;
+        background-color:rgb(14, 18, 29);
+        height:350px;
+        box-shadow:0 5px 10px rgb(18, 143, 87);
+        border-radius:30px;
+        padding:10px;
+        float:left;
+        width: calc(16% - 38px);
+        margin:0 10px;
+    }
+    .topcities {
+        width: 100%;
+    }
+    .cities1:hover, .cities2:hover, .cities3:hover, .cities4:hover, .cities5:hover, .cities6:hover {
+        background-color:white;
+        color:rgb(14, 18, 29);
+    }
+    .cityimgs {
+        border-radius:20px;
+        width:100%;
+        height:35%;
+    }
+   #link {
+        color:white;
+        text-decoration:none;
+    }
+    #link:hover {
+        color:rgb(53, 210, 0);
+        text-decoration:underline;
+        cursor:pointer;
+    }
+    .rights {
+        float:left;width:50%;
+    }
+    .lefts {
+        float:left;width:50%;
+    }
+    .section {
+        height:auto;
+        display:flow-root;
+        position:relative;
+    }
+    .image {
+        border-top-left-radius:400px;border-bottom-left-radius:400px;height:100%;width:90%;
+        object-fit:cover;
+        object-position:left;
+        position:absolute;
+        right:0;
+    }
+    .imagediv {
+        position:absolute;top:0;bottom:0;right:0;
+    }
+    .headings {
+        text-align:left;
+    }
+    @media only screen and (max-width: 1100px) {
+        .lefts, .rights {
+            width:100%;
+        }
+        .image {
+            border-radius:30px;
+            border:3px solid white;
+            padding:10px;
+            height:100%;
+            object-fit:cover;
+            object-position:center;
+            width:96.5%;
+        }
+        .imagediv, .image {
+            position:relative;
+        }
+        .section {
+            height:auto;
+        }
+        .headings {
+            text-align:center;
+        }
+    }
+    @media only screen and (max-width: 1290px) {  
+    .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
+            width:calc(33% - 43px);
+            height:350px;
+            margin-bottom:40px;
+        }
+    .cityimgs {
+            height:200px;
+        }
+    }
+    @media only screen and (max-width: 1080px) {  
+    .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
+            width:calc(50% - 46px);
+            height:400px;
+            margin-bottom:40px;
+        }
+    .cityimgs {
+            height:280px;
+        }
+    }
+    @media only screen and (max-width: 1067px) {  
+    .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
+            width:calc(100% - 40px);
+            height:auto;
+            margin-bottom:40px;
+        }
+    .cityimgs {
+            height:auto;
+        }
+    }
+</style>
+    </head>
+    <body style="color:white;margin-left:60px;margin-right:60px;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; background-color:rgb(14, 18, 29);">
+<ul style="width:99vw;margin-left:-53px;">
+    <li title="Terranium"><a href="index.html"><img src="/Favicon.svg" height="40px" style="margin-left:7px;"></a></li>
+    <li title="Home"><a href="index.html"><b>Home</b></a></li>
+    <li title="About"><a href="about.html"><b>About</b></a></li>
+    <li title="Maps"><a href="map.html"><b>Maps</b></a></li>
+    <li title="News"><a href="news.html"><b>News</b></a></li>
+</ul>
+<hr style="margin:50px 0;">
+
+
+<div class="section">
+<div class="lefts">
+    <a id="back" onclick="back()" href="map.html" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:20px;text-decoration:none;">< Maps</a>
+<h1 id="continent" class="headings" style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:60px;color:white;margin-top:20px"><b id="pagetitle">Asia</b></h1>
+<p class="headings" style="font-size:18px;margin-top:-30px;margin-bottom:30px;">Click on a country from the map, or from the <a href="#listbm" style="color:white;">List of Countries</a></p>
+<table id="top" style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+    <tr>
+        <th><b>Land Area (km²)</b></th>
+        <th>GDP</th>
+        <th>Population (2026)</th>
+        <th id="rank">Countries</th>
+    </tr>
+    <tr>
+        <td title="Click to copy text" id="area" style="cursor:pointer" onclick="copyarea()">44,048,311</td>
+        <td title="Click to copy text" id="gdp" style="cursor:pointer" onclick="copygdp()">US $44.9Tr</td>
+        <td title="Click to copy text" id="pop" style="cursor:pointer" onclick="copypop()">4,863,327,395</td>
+        <td id="num">49</td>
+    </tr>
+</table>
+<script>
+    function copyarea () {
+        let country = document.getElementById('pagetitle').innerHTML;
+        let data = document.getElementById('area').innerHTML;
+        navigator.clipboard.writeText(country + `'s Area: ` + data + " km²");
+    };
+    function copygdp () {
+        let country = document.getElementById('pagetitle').innerHTML;
+        let data = document.getElementById('gdp').innerHTML;
+        navigator.clipboard.writeText(country + `'s GDP: ` + data);
+    };
+     function copypop () {
+        let country = document.getElementById('pagetitle').innerHTML;
+        let data = document.getElementById('pop').innerHTML;
+        navigator.clipboard.writeText(country + `'s Population: ` + data);
+    };
+</script>
+
+<br>
+<p id="info" style="font-size:18px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;"> <b>Asia</b></abbr> is the largest continent on the surface of the planet, as well as, by far, the most populous.
+The continent is known for its rich diversity in geographical and geological features, and cultures. Most of the earliest 
+rising civilizations in the world, like the Indus Valley, the Babylonians, and the glorious dynasties and empires like the 
+Mongols and the Ming, have all birthed in Asia. More than a third of all the land and half of all people on Earth live on 
+this massive landmass. <br><br>
+Asia is also the richest continent by GDP, with economic superpowers like China, India, and Japan, contributing to over a third of the 
+world's GDP. It is home to some of the craziest geological phenomena, like the world's tallest mountain, and the biggest human 
+achievements, like the world's tallest skyscraper. It is arguably the most important continent on all of Earth! </p>
+</div>
+
+
+
+
+<div class="rights imagediv" style="top:0;bottom:0;right:0;">
+<svg width="100%" height="100%" style="right:-10px;border-radius:30px;" viewBox="0 0 348 372" class="europemap">
+    <image href="Asia.svg" height="100%" style="float:left" />
+    <title>Asia</title>
+    <g>
+
+    </g>
+</svg>
+
+</div>
+</div>
+
+
+<hr style="margin:40px 0 20px 0;">
+
+<div class="section">
+<div class="lefts">
+
+<h1 class="headings" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Geology and Geography</h1>
+<p style="font-size:18px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+   Asia is the much bigger, eastern section of the Eurasian plate, and the largest continent by area. It is separated from Europe 
+   by the Ural and Caucasus mountain ranges, and the Bosphorus Strait and Aegean Sea, and from Africa across the Sinai Peninsula in 
+   Egypt. It has coastline on the Arctic Ocean in the north, the Indian ocean in the south, and the Pacific Ocean in the East and Southeast. 
+   <br><br>Asia can be divided into a number of regions, and each of them are extremely culturally diverse. The Middle East - the westernmost 
+   part of Asia around the Arabian Peninsula, is a rather dry region covered by stretches of desert, and is the hub of Islam. This region 
+   also exports the highest amount of oil in the world, and is home to the world's tallest human-made structure: the Burj Khalifa in Dubai, 
+   a skyscraper standing 828 m tall. South Asia, also sometimes referred to as the "Indian Subcontinent," contains diverse landscapes ranging 
+   from deserts, tropical rainforests, dense jungles, river valleys, fertile plains, and major urban centers. Central Asia, composed of the 
+   all the "stan" countries other than Pakistan and Afghanistan, is home to the Turkic People, and stretches from the vast Caspian Sea to 
+   the towering Himalayas and Kunlun Mountains to the Xinjiang Uyghur Autonomous region of China. Northern Asia is mainly the East Russian 
+   region of Siberia, a cold region with plains and rivers and permafrost. Eastern China, the Korean peninsula, and Japan and Taiwan are part 
+   of East Asia, one of the world's most economically important regions, with major urban centres like Tokyo and Shanghai. Finally, Southeast 
+   Asia is composed of the broader Indochinese Peninsula, and the archipelagos of Indonesia, historically known as the "spice islands."</p>
+    </div>
+
+
+    <div class="rights imagediv">
+    <img class="image" src="https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iPxw.WrQlVSc/v1/-1x-1.webp">
+</div>
+</div>
+<script>
+
+function getCountry(countryname) {
+    let area = {
+        Russia: "16,377,742",
+Germany: "348,672",
+UK: "241,930",
+France: "549,970",
+Italy: "294,140",
+Spain: "498,980",
+Ukraine: "579,330",
+Poland: "304,255",
+Romania: "229,891",
+Netherlands: "33,893",
+Belgium: "30,278",
+Sweden: "410,335",
+Czechia: "77,247",
+Portugal: "91,470",
+Greece: "130,647",
+Hungary: "89,608",
+Austria: "82,445",
+Switzerland: "39,997",
+Belarus: "202,900",
+Bulgaria: "108,489",
+Serbia: "77,474",
+Denmark: "42,434",
+Norway: "304,282",
+Finland: "302,259",
+Slovakia: "48,105",
+Ireland: "68,883",
+Croatia: "55,974",
+BosniaAndHerzegovina: "51,187",
+Moldova: "32,891",
+Lithuania: "62,680",
+Albania: "27,398",
+Slovenia: "20,151",
+Latvia: "62,249",
+NorthMacedonia: "25,433",
+Kosovo: "10,887",
+Estonia: "42,388",
+Luxembourg: "2,586",
+Montenegro: "13,452",
+Malta: "316",
+Iceland: "100,250",
+Jersey: "116",
+IsleOfMan: "572",
+Andorra: "468",
+Guernsey: "78",
+FaroeIslands: "1,393",
+Gibraltar: "7",
+Liechtenstein: "160",
+Monaco: "2",
+SanMarino: "61",
+VaticanCity: "0.44"
+    };
+    let gdp = {
+        France: "3.60Tr",
+        UK: "4.26Tr",
+        Spain: "2.09Tr"
+    };
+    let info = {
+        France: "France is a diverse and historic country located in Western Europe, renowned globally for its rich culture, iconic landmarks, and world-class cuisine. From the bustling, romantic streets of its capital, Paris, to the sun-drenched lavender fields of Provence and the dramatic peaks of the French Alps, the nation offers a vast array of landscapes and experiences. As the world’s most visited country, it seamlessly blends deep-rooted historical significance—visible in its grand châteaux and museums like the Louvre—with a modern, leading role in international fashion, art, and philosophy."
+    }
+    let pop = {
+        Russia: "143,394,458",
+Germany: "83,644,258",
+UK: "69,931,528",
+France: "66,746,401",
+Italy: "58,926,166",
+Spain: "47,850,793",
+Ukraine: "39,535,848",
+Poland: "37,843,188",
+Romania: "18,800,605",
+Netherlands: "18,448,775",
+Belgium: "11,774,642",
+Sweden: "10,701,046",
+Czechia: "10,527,780",
+Portugal: "10,395,362",
+Greece: "9,897,116",
+Hungary: "9,585,818",
+Austria: "9,107,266",
+Switzerland: "9,007,798",
+Belarus: "8,937,018",
+Bulgaria: "6,667,660",
+Serbia: "6,641,964",
+Denmark: "6,023,520",
+Norway: "5,652,989",
+Finland: "5,621,739",
+Slovakia: "5,451,342",
+Ireland: "5,356,950",
+Croatia: "3,822,345",
+BosniaAndHerzegovina: "3,114,242",
+Moldova: "2,961,253",
+Lithuania: "2,797,338",
+Albania: "2,751,025",
+Slovenia: "2,114,574",
+Latvia: "1,835,935",
+NorthMacedonia: "1,804,062",
+Kosovo: "1,666,992",
+Estonia: "1,331,062",
+Luxembourg: "687,448",
+Montenegro: "626,233",
+Malta: "549,011",
+Iceland: "402,329",
+Jersey: "104,106",
+IsleOfMan: "84,054",
+Andorra: "83,753",
+Guernsey: "64,610",
+FaroeIslands: "56,526",
+Gibraltar: "40,867",
+Liechtenstein: "40,368",
+Monaco: "38,087",
+SanMarino: "33,605",
+VaticanCity: "506"
+    };
+    let names = {
+      Russia: "Russia",
+Germany: "Germany",
+UK: "United Kingdom",
+France: "France",
+Italy: "Italy",
+Spain: "Spain",
+Ukraine: "Ukraine",
+Poland: "Poland",
+Romania: "Romania",
+Netherlands: "Netherlands",
+Belgium: "Belgium",
+Sweden: "Sweden",
+Czechia: "Czechia (Czech Republic)",
+Portugal: "Portugal",
+Greece: "Greece",
+Hungary: "Hungary",
+Austria: "Austria",
+Switzerland: "Switzerland",
+Belarus: "Belarus",
+Bulgaria: "Bulgaria",
+Serbia: "Serbia",
+Denmark: "Denmark",
+Norway: "Norway",
+Finland: "Finland",
+Slovakia: "Slovakia",
+Ireland: "Ireland",
+Croatia: "Croatia",
+BosniaAndHerzegovina: "Bosnia and Herzegovina",
+Moldova: "Moldova",
+Lithuania: "Lithuania",
+Albania: "Albania",
+Slovenia: "Slovenia",
+Latvia: "Latvia",
+NorthMacedonia: "North Macedonia",
+Kosovo: "Kosovo",
+Estonia: "Estonia",
+Luxembourg: "Luxembourg",
+Montenegro: "Montenegro",
+Malta: "Malta",
+Iceland: "Iceland",
+Jersey: "Jersey",
+IsleOfMan: "Isle of Man",
+Andorra: "Andorra",
+Guernsey: "Guernsey",
+FaroeIslands: "Faroe Islands",
+Gibraltar: "Gibraltar",
+Liechtenstein: "Liechtenstein",
+Monaco: "Monaco",
+SanMarino: "San Marino",
+VaticanCity: "Vatican City"
+    };
+document.getElementById('pagetitle').innerHTML = names[countryname];
+document.getElementById('area').innerHTML = area[countryname];
+document.getElementById('gdp').innerHTML = "US $" + gdp[countryname];
+document.getElementById('pop').innerHTML = pop[countryname];
+document.getElementById('rank').innerHTML = "Rank (World)";
+document.getElementById('back').innerHTML = "< Maps < Asia";
+document.getElementById('back').href = "";
+document.getElementById('info').innerHTML = info[countryname];
+document.getElementById('title').innerHTML = names[countryname] + " - Terranium";
+document.getElementById('countrieslist').innerHTML = "";
+}
+
+function back() {
+    if (document.getElementById('back').innerHTML == "< Maps < Asia") {
+        document.getElementById('back').getAttribute('href') = "";
+    } else {
+        document.getElementById('back').getAttribute('href') = "map.html";
+    }
+}
+    let name =  document.getElementById('continent').innerHTML;
+    name = "Name: " + name;
+    document.getElementById('text').innerHTML = name;
+</script>
+
+<hr style="margin:40px 0 20px 0;">
+
+<div class="section">
+<h1 class="headings" style="color:white;"><b>Top Cities</b></h1>
+<div class="topcities" style="color:white;">
+   
+    <div class="cities1">
+        <img class="cityimgs" src="https://img.static-kl.com/transform/b6441e54-1d2c-416b-a906-0e669e194710/">
+        <h3>Jakarta</h3>
+        <p>Located on the island of Java, the most populous island in the world, Jakarta is the capital of Indonesia and the most populous city in Asia</p>
+    </div>
+    <div class="cities2">
+        <img class="cityimgs" src="https://static.vecteezy.com/system/resources/previews/028/244/386/large_2x/a-view-of-the-city-skyline-from-a-high-rise-building-in-dhaka-bangladesh-photo.jpg">
+        <h3>Dhaka</h3>
+        <p>The capital and, by far, the largest city of Bangladesh, and the most populous Bengali-speaking city in the world</p>
+    </div>
+     <div class="cities3">
+        <img class="cityimgs" src="https://www.advantour.com/img/japan/images/tokyo.jpg">
+        <h3>Tokyo</h3>
+        <p>Home to more than 30 million people, Tokyo is the capital of Japan and home to the scenic Mount Fuji.</p>
+    </div>
+     <div class="cities4">
+        <img class="cityimgs" src="https://cdn.britannica.com/37/189837-050-F0AF383E/New-Delhi-India-War-Memorial-arch-Sir.jpg">
+        <h3>Delhi</h3>
+        <p>Often mistaken for the capital of <abbr title="India"><b style="cursor:pointer;" onclick="getCountry('India')">India</b></abbr>, which is New Delhi. Delhi is the largest city in India, home to about 30 million people.</p>
+    </div>
+     <div class="cities5">
+        <img class="cityimgs" src="https://www.grayline.com/wp-content/uploads/2026/02/shutterstock_1488846827-scaled.jpg">
+        <h3>Shanghai</h3>
+        <p>One of the largest cities in <abbr title="China"><b style="cursor:pointer;" onclick="getCountry('China')">China</b></abbr>, and the country's global financial hub.</p>
+    </div>
+     <div class="cities6">
+        <img class="cityimgs" src="https://www.revigorate.com/images/landscape-of-urban-architecture-guangzhou-china.jpg">
+        <h3>Guangzhou</h3>
+        <p>Located on the Pearl River Delta, it is the largest of the cities in the largest urban agglomeration in the world.</p>
+    </div>
+</div>
+</div>
+
+<hr id="listbm" style="margin:40px 0 20px 0;">
+
+<div class="section" id="countrieslist">
+<details>
+<summary class="headings" style="font-size:32px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;cursor:pointer;"><b>List of Countries</b></summary>
+<br><table id="list" width="100%">
+    <tr>
+        <th width="1%"><b>#</b></th>
+        <th>Name</th>
+        <th>Population (2026)</th>
+        <th>Land Area</th>
+        <th>Population Density</th>
+    </tr>
+</table>
+</details>
+</div>
+<script>
+    let area = {
+        1: "16,377,742",
+2: "348,672",
+3: "241,930",
+4: "549,970",
+5: "294,140",
+6: "498,980",
+7: "579,330",
+8: "304,255",
+9: "229,891",
+10: "33,893",
+11: "30,278",
+12: "410,335",
+13: "77,247",
+14: "91,470",
+15: "130,647",
+16: "89,608",
+17: "82,445",
+18: "39,997",
+19: "202,900",
+20: "108,489",
+21: "77,474",
+22: "42,434",
+23: "304,282",
+24: "302,259",
+25: "48,105",
+26: "68,883",
+27: "55,974",
+28: "51,187",
+29: "32,891",
+30: "62,680",
+31: "27,398",
+32: "20,151",
+33: "62,249",
+34: "25,433",
+35: "10,887",
+36: "42,388",
+37: "2,586",
+38: "13,452",
+39: "316",
+40: "100,250",
+41: "116",
+42: "572",
+43: "468",
+44: "78",
+45: "1,393",
+46: "7",
+47: "160",
+48: "2",
+49: "61",
+50: "0.44"
+    };
+    let pop = {
+        1: "143,394,458",
+2: "83,644,258",
+3: "69,931,528",
+4: "66,746,401",
+5: "58,926,166",
+6: "47,850,793",
+7: "39,535,848",
+8: "37,843,188",
+9: "18,800,605",
+10: "18,448,775",
+11: "11,774,642",
+12: "10,701,046",
+13: "10,527,780",
+14: "10,395,362",
+15: "9,897,116",
+16: "9,585,818",
+17: "9,107,266",
+18: "9,007,798",
+19: "8,937,018",
+20: "6,667,660",
+21: "6,641,964",
+22: "6,023,520",
+23: "5,652,989",
+24: "5,621,739",
+25: "5,451,342",
+26: "5,356,950",
+27: "3,822,345",
+28: "3,114,242",
+29: "2,961,253",
+30: "2,797,338",
+31: "2,751,025",
+32: "2,114,574",
+33: "1,835,935",
+34: "1,804,062",
+35: "1,666,992",
+36: "1,331,062",
+37: "687,448",
+38: "626,233",
+39: "549,011",
+40: "402,329",
+41: "104,106",
+42: "84,054",
+43: "83,753",
+44: "64,610",
+45: "56,526",
+46: "40,867",
+47: "40,368",
+48: "38,087",
+49: "33,605",
+50: "506"
+    };
+    let names = {
+      1: "Russia",
+2: "Germany",
+3: "United Kingdom",
+4: "France",
+5: "Italy",
+6: "Spain",
+7: "Ukraine",
+8: "Poland",
+9: "Romania",
+10: "Netherlands",
+11: "Belgium",
+12: "Sweden",
+13: "Czechia (Czech Republic)",
+14: "Portugal",
+15: "Greece",
+16: "Hungary",
+17: "Austria",
+18: "Switzerland",
+19: "Belarus",
+20: "Bulgaria",
+21: "Serbia",
+22: "Denmark",
+23: "Norway",
+24: "Finland",
+25: "Slovakia",
+26: "Ireland",
+27: "Croatia",
+28: "Bosnia and Herzegovina",
+29: "Moldova",
+30: "Lithuania",
+31: "Albania",
+32: "Slovenia",
+33: "Latvia",
+34: "North Macedonia",
+35: "Kosovo",
+36: "Estonia",
+37: "Luxembourg",
+38: "Montenegro",
+39: "Malta",
+40: "Iceland",
+41: "Jersey",
+42: "Isle of Man",
+43: "Andorra",
+44: "Guernsey",
+45: "Faroe Islands",
+46: "Gibraltar",
+47: "Liechtenstein",
+48: "Monaco",
+49: "San Marino",
+50: "Vatican City"
+    };
+    let dens = {
+        1: "9",
+2: "240",
+3: "289",
+4: "121",
+5: "200",
+6: "96",
+7: "68",
+8: "124",
+9: "82",
+10: "544",
+11: "389",
+12: "26",
+13: "136",
+14: "114",
+15: "76",
+16: "107",
+17: "110",
+18: "225",
+19: "44",
+20: "61",
+21: "86",
+22: "142",
+23: "15",
+24: "19",
+25: "113",
+26: "78",
+27: "68",
+28: "61",
+29: "90",
+30: "45",
+31: "100",
+32: "105",
+33: "29",
+34: "71",
+35: "153",
+36: "31",
+37: "266",
+38: "47",
+39: "1,737",
+40: "4",
+41: "897",
+42: "147",
+43: "179",
+44: "828",
+45: "41",
+46: "6,287",
+47: "252",
+48: "18,855",
+49: "551",
+50: "1,150"
+    };
+    let countrynames = {
+        1: "Russia",
+2: "Germany",
+3: "UK",
+4: "France",
+5: "Italy",
+6: "Spain",
+7: "Ukraine",
+8: "Poland",
+9: "Romania",
+10: "Netherlands",
+11: "Belgium",
+12: "Sweden",
+13: "Czechia",
+14: "Portugal",
+15: "Greece",
+16: "Hungary",
+17: "Austria",
+18: "Switzerland",
+19: "Belarus",
+20: "Bulgaria",
+21: "Serbia",
+22: "Denmark",
+23: "Norway",
+24: "Finland",
+25: "Slovakia",
+26: "Ireland",
+27: "Croatia",
+28: "BosniaAndHerzegovina",
+29: "Moldova",
+30: "Lithuania",
+31: "Albania",
+32: "Slovenia",
+33: "Latvia",
+34: "NorthMacedonia",
+35: "Kosovo",
+36: "Estonia",
+37: "Luxembourg",
+38: "Montenegro",
+39: "Malta",
+40: "Iceland",
+41: "Jersey",
+42: "IsleOfMan",
+43: "Andorra",
+44: "Guernsey",
+45: "FaroeIslands",
+46: "Gibraltar",
+47: "Liechtenstein",
+48: "Monaco",
+49: "SanMarino",
+50: "VaticanCity"
+    };
+    let tr = "";
+    let i = 1;
+    while (i < 51) {
+        tr += `<tr id="` + i + `">
+     </tr>`;
+     i++;
+    };
+    document.getElementById('list').innerHTML += tr;
+    let n = 1;
+    while (n < 51) {
+        document.getElementById(n).innerHTML = `<td>` + n + `</td>
+        <td id="names" onclick="getCountry('` + countrynames[n] + `')" style="text-align:left;cursor:pointer;" width="21%">` + names[n] + `</td>
+        <td width="26%">` + pop[n] + `</td>
+        <td width="26%">` + area[n] + ` km²</td>
+        <td width="26%">` + dens[n] + ` people/km²</td>`;
+        n++;
+    };
+</script>
