@@ -19,6 +19,18 @@
         top:10px;
         box-shadow:0 2px 20px rgb(18, 143, 87);
     }
+    #bottom {
+        margin-left:0px;
+        margin-top:85vh;
+        background-color:white;
+        overflow:hidden;
+        border-radius:100px;
+        padding:0;
+        position:fixed;
+        z-index:1000;
+        bottom:10px;
+        box-shadow:0 2px 20px rgb(18, 143, 87);
+    }
     ul li{
         float:left;
         list-style-type:none;
@@ -257,7 +269,8 @@
 </style>
     </head>
     <body style="color:white;margin-left:60px;margin-right:60px;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; background-color:rgb(14, 18, 29);">
-        <ul style="width:99vw;margin-left:-53px;">
+    <p id="pagetop"></p>    
+    <ul style="width:99vw;margin-left:-53px;">
     <li title="Terranium"><a href="index.html"><img src="/Favicon.svg" height="40px" style="margin-left:7px;"></a></li>
     <li title="Home"><a href="index.html"><b>Home</b></a></li>
     <li title="About"><a href="about.html"><b>About</b></a></li>
@@ -535,7 +548,7 @@ richest continents on the planet. It is also, by far, the most visited continent
 
 <hr style="margin:40px 0 20px 0;">
 
-<div class="section">
+<div id="geoinfo" class="section">
 <div class="lefts">
 
 <h1 class="headings" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Geology and Geography</h1>
@@ -547,7 +560,7 @@ richest continents on the planet. It is also, by far, the most visited continent
     and separated from <a href="africa.html">Africa</a> by the Mediterranean Sea and the Strait of Gibraltar. The highest point in the continent, contrary 
     to popular belief, is Mount Elbrus (Caucasus Range) on the Russia-Georgia border, at 5,642 m. However, the Caucasus range is divided
     between Europe and Asia, and what continent Mount Elbrus belongs to is debatable. The tallest peak in Europe proper is often considered to be
-    Mont Blanc (French Alps), standing at 4,807 m. 
+    Mont Blanc (French Alps), standing at 4,807 m.<br><br>
     The most notable physical features on the European peninsula are the mountain ranges of the Alps, the Ural, the Caucasus, 
     the Pyrenees, and the Carpathians, and the major rivers, some of them the Danube, the Rhine, and the continent's longest: 
     the Volga river in Russia. The northern peninsula(s) of the continent, also known as the region of Scandinavia, is covered
@@ -1126,10 +1139,10 @@ VaticanCity: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flag_of_V
         UK: `The name "United Kingdom" is a shortened form of the country's official name: <i>The United Kingdom of Great Britain and Northern Ireland</i>, which is in fact the longest official name of any country in the world. 
         It got its name because it acts as a single country that consists of multiple countries, states, kingdoms, and dependencies, that united to form a single country. The country of <i>England</i> gets its name from the <i>Anglo-Saxons</i>, specifically the <i>Angles</i>. These Germanic 
         tribes began to settle in what is today England, and established their own independent kingdoms. The word England comes from <i>Engla Land</i>, meaning <i>land of the Angles</i>, an Old English word 
-        which the Angles used for their lands. Linguists believe that the name <i>Angles</i> comes from the region of <i>Angeln</i> in Germany. <i>Scotland</i> got its name from Ireland - literally. <i>Scoti</i> 
+        which the Angles used for their lands. Linguists believe that the name <i>Angles</i> comes from the region of <i>Angeln</i> in Germany.<br><br><i>Scotland</i> got its name from Ireland - literally. <i>Scoti</i> 
         was the term the Romans used to refer to the <i>Gaelic-speaking people of Ireland</i>. During the 5th and 6th centuries, some of these people began to settle the western coast of 
         what is now Scotland, and established their own kingdom. This got the land its Latin name, <i>Scotia</i>, meaning <i>land of the Gaels</i>. Eventually, the English name of the country became 
-        <i>Scotland</i>, meaning </i>land of the Scoti</i>. The Scottish name for Scotland, however, is <i>Alba</i>, meaning <i>white</i> in the ancient Indo-European languages. The term used to refer to the entire region of Britain before eventually narrowing down to the northern region of what is today <i>Scotland</i>. 
+        <i>Scotland</i>, meaning </i>land of the Scoti</i>. The Scottish name for Scotland, however, is <i>Alba</i>, meaning <i>white</i> in the ancient Indo-European languages. The term used to refer to the entire region of Britain before eventually narrowing down to the northern region of what is today <i>Scotland</i>.<br><br>
         Wales got its name from the Old English word <i>Wēalas</i>, which means <i>foreigners</i>. The Anglo-Saxons used this term specifically for the Briton people, an even more ancient group of Celtic origin. The term then evolved into the name for the territory of these people, <i>Wales</i>. 
         The Welsh name for Wales is <i>Cymru</i>, which, in a more ancient Celtic language, meant <i>countrymen</i> or <i>compatriots</i>. Northern Ireland's name is self-explanatory, referring to the north-eastern region of the island of Ireland. 
         See more in the Etymology of <country onclick="getCountry('Ireland')">Ireland</country>.`,
@@ -1144,10 +1157,10 @@ VaticanCity: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flag_of_V
     let languages = {
         UK: `English is by far the most widely spoken language in the United Kingdom, especially in the country of England. Although the UK does not have a legally declared official language, English is the <i>de facto</i> language of the country. 
         English is an Indo-European language, specifically in the Germanic branch, but has been heavily influenced by Romance languages, like French, and the reason for this is because of its history, and has everything to do with the 
-        <i>Norman conquest of England in 1066</i>. The Normans, led by <i>William the Conqueror of Normandy</i>, successfully conquered England. The Normans were descendants of the <i>Vikings</i>, who settled in the 
+        <i>Norman conquest of England in 1066</i>. The Normans, led by <i>William the Conqueror of Normandy</i>, successfully conquered England.<br><br>The Normans were descendants of the <i>Vikings</i>, who settled in the 
         Normandy region of <country onclick="getCountry('France')">France</country>, and their language, <i>Old Norman</i>, was a dialect of Old French, having similarities with Latin. After the conquest, the language of the Normans became the main language 
         spoken by the <i>rulers</i> of the kingdom, while the Old English that the Anglo-Saxons spoke remained the language of the <i>common people</i>. Over time, the Norman-French language and Old English began to fuse together, beginning the transition to <i>Middle English</i>, and eventually 
-        <i>Modern English</i>. This is why, despite being a Germanic language at its core, a majority of English vocabulary has been heavily influenced by French. Linguists believe that today, about 30% of all English words come from French. 
+        <i>Modern English</i>.<br><br>This is why, despite being a Germanic language at its core, a majority of English vocabulary has been heavily influenced by French. Linguists believe that today, about 30% of all English words come from French. 
         English, however, is not the only language spoken in the UK. A lot of people speak Welsh, Scottish Gaelic, and Irish, all of which are languages native to their respective regions, derived from the Celtic language branch. But despite being from roughly the same region and family, these 
         languages are not intellegible.`,
         UKtable: `
@@ -1320,7 +1333,7 @@ function back() {
 
 <hr style="margin:40px 0 20px 0;">
 
-<div class="section">
+<div id="cities" class="section">
 <h1 class="headings" style="color:white;"><b>Top Cities</b></h1>
 <div class="topcities" style="color:white;">
     <div id="cities1" class="cities1">
@@ -1742,7 +1755,7 @@ function back() {
 </script>
 
 <hr id="listbm" style="margin:40px 0 20px 0;">
-<div class="section">
+<div id="langetym" class="section">
 <div class="lefts">
 
 <h1 class="headings" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Language and Origins</h1>
@@ -1757,7 +1770,7 @@ function back() {
 <div class="section">
 <div class="lefts">
     <h2><mark style="color:white;padding:10px;border-radius:10px;background-color:rgb(230, 20, 58)">Languages</mark></h2>
-    <p id="languages" style="font-size:18px;">Amongst all major language families, most European languages come from the <i>Indo-European</i> language family, with some, like Finnish, Hungarian, and Estonian, from the <i>Uralic</i> family. The Indo-European family is said to have originated around the Caucasus and Central Asia regions, and its easternmost languages include Hindi and Persian. The Indo-European family branched out into sub-families in different regions of Europe, the major ones being the <i>Romance Languages</i> (Latin, Italian, Spanish, French), the <i>Germanic Languages</i> (English, German, Dutch), the <i>Slavic Languages</i> (Russian, Polish, Ukrainian), <i>Celtic Languages</i> (Irish, Welsh), and many more. Over the millenia, some languages were influenced by geography and politics. For example, Spanish, despite being a Romance language, has been heavily influenced by Arabic as a result of being under Arab rule for centuries. Maltese is another example, spoken in Malta, which is a descendant of Arabic written in the Latin script. One of the most interesting European languages is <i>Basque</i>, spoken along the Bay of Biscay and northern <country onclick="getCountry('Spain')">Spain</country>, which is an isolated language with no relatives. It evolved independently, with grammatical structures distinct from the languages spoken around it. Linguists are still not sure how this language evolved, or where it originates. 
+    <p id="languages" style="font-size:18px;">Amongst all major language families, most European languages come from the <i>Indo-European</i> language family, with some, like Finnish, Hungarian, and Estonian, from the <i>Uralic</i> family. The Indo-European family is said to have originated around the Caucasus and Central Asia regions, and its easternmost languages include Hindi and Persian. The Indo-European family branched out into sub-families in different regions of Europe, the major ones being the <i>Romance Languages</i> (Latin, Italian, Spanish, French), the <i>Germanic Languages</i> (English, German, Dutch), the <i>Slavic Languages</i> (Russian, Polish, Ukrainian), <i>Celtic Languages</i> (Irish, Welsh), and many more. Over the millenia, some languages were influenced by geography and politics. For example, Spanish, despite being a Romance language, has been heavily influenced by Arabic as a result of being under Arab rule for centuries. Maltese is another example, spoken in Malta, which is a descendant of Arabic written in the Latin script.<br><br>One of the most interesting European languages is <i>Basque</i>, spoken along the Bay of Biscay and northern <country onclick="getCountry('Spain')">Spain</country>, which is an isolated language with no relatives. It evolved independently, with grammatical structures distinct from the languages spoken around it. Linguists are still not sure how this language evolved, or where it originates. 
     There is not too much diversity in the scripts used by modern European languages, most of which use the Latin Alphabet, derived from the ancient Phoenician Alphabet. Several Slavic and East European languages use the <i>Cyrillic Alphabet</i>, named for St. Cyril who created it using letters from the Greek alphabet.</p>
    <table id="langs">
         <tr>
@@ -1797,4 +1810,12 @@ function back() {
     <div class="rights imagediv">
     <img style="border-top-left-radius:0px;max-height:100vh;" id="langimg" class="image" src="https://dialogueuk.com/wp-content/uploads/2022/11/AdobeStock_330625360-768x512-1.jpeg">
 </div>
+</div>
+<div style="display:flex;width=100vw;align-items:center;justify-content:center;">
+<ul id="bottom" style="width:29vw;display:flex;justify-content:center">
+    <li title="Top"><a href="#pagetop"><b>Top</b></a></li>
+    <li title="Geo"><a href="#geoinfo"><b>Geo</b></a></li>
+    <li title="Cities"><a href="#cities"><b>Cities</b></a></li>
+    <li title="Language"><a href="#langetym"><b>Language</b></a></li>
+</ul>
 </div>
