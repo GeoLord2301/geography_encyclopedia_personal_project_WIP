@@ -557,7 +557,7 @@ richest continents on the planet. It is also, by far, the most visited continent
 
 
     <div class="rights imagediv">
-    <img id="geoimg" class="image" src="https://www.travelandleisure.com/thmb/H5dJy0Io4SP3-eVtMjIap3__iRk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/TAL-bacharach-germany-BEAUTEURO0525-1e9642ff13c34bf4a9a6d9e04d8b0fe7.jpg">
+    <img id="geoimg" style="max-height:100vh" class="image" src="https://www.travelandleisure.com/thmb/H5dJy0Io4SP3-eVtMjIap3__iRk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/TAL-bacharach-germany-BEAUTEURO0525-1e9642ff13c34bf4a9a6d9e04d8b0fe7.jpg">
 </div>
 </div>
 <script>
@@ -891,15 +891,135 @@ SanMarino: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Flag_of_San
 VaticanCity: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flag_of_Vatican_City_%282023%E2%80%93present%29.svg/1280px-Flag_of_Vatican_City_%282023%E2%80%93present%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
     };
     let geo = {
-        UK: `The United Kingdom consists of the four separate interdependent countries of England, Scotland, Wales, and Northern Ireland. Its territory is split across two main islands. The larger island, Great Britain, contains England, Wales, and Scotland. Meanwhile, Northern Ireland is located on the island of Ireland, which it shares with the <country onclick="getCountry('Ireland')">Republic of Ireland</country>. The UK also includes several overseas territories that span all 7 continents, and the 3 Crown Dependencies of Jersey, Guernsey, and Isle of Man. The country is located off the coast of mainland Europe, with its nearest mainland neighbours being <country onclick="getCountry('France')">France</country>, <country onclick="getCountry('Belgium')">Belgium</country>, and the <country onclick="getCountry('Netherlands')">Netherlands</country>. It has shores on the North Sea to the east, the English Channel to the south, and the Irish and Celtic seas, and the Atlantic Ocean to the west and southwest. The country's highest point is Ben Nevis, only 1343 metres high. The country contains regions of highlands and lowlands, with more rocky terrian toward the north in Scotland. Its most famous river is River Thames that flows through its capital, London. The carving of the Scottish Highlands by glacial erosion during the Ice Age left behind several lakes, including Loch Ness, known for the Loch Ness Monster in Scottish folklore. It is the largest British lake by volume, while Lough Neagh in Northern Ireland is the largest by surface area.`,
-        France: `France is the 3rd largest country in Europe by land area, located in Western Europe. It is bordered by <country onclick="getCountry('Belgium')">Belgium</country> to the north, <country onclick="getCountry('Germany')">Germany</country> and <country onclick="getCountry('Luxembourg')">Luxembourg</country> to the northeast, <country onclick="getCountry('Switzerland')">Switzerland</country> to the west, <country onclick="getCountry('Italy')">Italy</country> and <country onclick="getCountry('Monaco')">Monaco</country> to the southeast, and <country onclick="getCountry('Spain')">Spain</country> and <country onclick="getCountry('Andorra')">Andorra</country> to the southwest. Its southern shores, including the island of Corsica, are on the Mediterranean Sea, with the Bay of Biscay to its west and the English Channel to the northwest. Its borders resemble roughly the shape of a hexagon. Its southwestern border with Spain and Andorra are defined by the Pyrenees mountain range. The tallest peak in the country, however, is Mont Blanc, standing 4808 m in the French Alps. The interior of France is mostly flat plains, and ancient uplands and hills in the northern regions, including the Ardennes forest. Along its southern Mediterranean shore are scenic beaches and coastline, with major cities like Marseille and Nice. Apart from European France, the country has overseas territories all around the world, spanning 6 of the 7 continents. The most populated is the island of Réunion off the coast of Africa, while the largest by area is French Guiana in South America, through which it shares borders with Brazil and Suriname. French Guiana is also the most forested region in the world, with 96% forest cover. France also shares a tiny border with the <country onclick="getCountry('Netherlands')">Netherlands</country>, through the small Caribbean island of Sint Maarten / Saint Martin.
+        UK: `The United Kingdom consists of the four separate interdependent countries of England, Scotland, Wales, and Northern Ireland. Its territory is split across two main islands. The larger island, Great Britain, contains England, Wales, and Scotland. Meanwhile, Northern Ireland is located on the island of Ireland, which it shares with the <country onclick="getCountry('Ireland')">Republic of Ireland</country>. The UK also includes several overseas territories that span all 7 continents, and the 3 Crown Dependencies of Jersey, Guernsey, and Isle of Man. The country is located off the coast of mainland Europe, with its nearest mainland neighbours being <country onclick="getCountry('France')">France</country>, <country onclick="getCountry('Belgium')">Belgium</country>, and the <country onclick="getCountry('Netherlands')">Netherlands</country>. It has shores on the North Sea to the east, the English Channel to the south, and the Irish and Celtic seas, and the Atlantic Ocean to the west and southwest.<br><br>The country's highest point is Ben Nevis, only 1343 metres high. The country contains regions of highlands and lowlands, with more rocky terrian toward the north in Scotland. Its most famous river is River Thames that flows through its capital, London. The carving of the Scottish Highlands by glacial erosion during the Ice Age left behind several lakes, including Loch Ness, known for the Loch Ness Monster in Scottish folklore. It is the largest British lake by volume, while Lough Neagh in Northern Ireland is the largest by surface area.
+        <br><br><details>
+            <summary style="font-weight:bold;font-size:20px;cursor:pointer;">Crown Dependencies and Overseas Territories of the UK</summary>
+        <br><table id="overseas">
+            <tr>
+            <th>Crown Dependencies</th>
+            <th>Continent / Location</th>
+            <th>Population (2026)</th>
+            <th>Land Area (km²)</th>
+        </tr>
+        <tr>
+           <td style="font-weight:bold;">Bailiwick of Jersey</td>
+           <td>Europe / English Channel</td>
+           <td>104,540</td>
+           <td>118</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">Isle of Man</td>
+            <td>Europe / Irish Sea</td>
+            <td>84,523</td>
+            <td>572</td>
+        </tr>
+         <tr>
+           <td style="font-weight:bold;">Bailiwick of Guernsey</td>
+           <td>Europe / English Channel</td>
+           <td>67,334</td>
+           <td>78</td>
+        </tr>
+        <tr>
+            <th style="font-weight:bold;">Overseas Territories</th>
+            <th></th>
+            <th></th>
+            <th></th>
+        </tr>
+         <tr>
+           <td style="font-weight:bold;">Cayman Islands</td>
+           <td>North America / Caribbean Sea</td>
+           <td>90,577 [2025]</td>
+           <td>264</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">Bermuda</td>
+            <td>North America / North Atlantic Ocean</td>
+            <td>63,680</td>
+            <td>54</td>
+        </tr>
+         <tr>
+           <td style="font-weight:bold;">Turks and Caicos Islands</td>
+           <td>North America / North Atlantic Ocean</td>
+           <td>52,299 [2025]</td>
+           <td>948</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">British Virgin Islands</td>
+            <td>North America / Caribbean Sea</td>
+            <td>38,984 [2024]</td>
+            <td>153</td>
+        </tr>
+         <tr>
+           <td style="font-weight:bold;">Gibraltar</td>
+           <td>Europe / Iberian Peninsula</td>
+           <td>37,936 [2022]</td>
+           <td>6.5</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">Anguilla</td>
+            <td>North America / Caribbean Sea</td>
+            <td>16,293 [2025]</td>
+            <td>91</td>
+        </tr>
+         <tr>
+           <td style="font-weight:bold;">Akrotiri and Dhekelia</td>
+           <td>Europe, Asia / Island of Cyprus</td>
+           <td>7,700</td>
+           <td>255</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">Saint Helena, Ascension, and Tristan da Cunha</td>
+            <td>Africa / South Atlantic Ocean</td>
+            <td>5,633 [2016]</td>
+            <td>420</td>
+        </tr>
+             <tr>
+            <td style="font-weight:bold;">Montserrat</td>
+            <td>North America / Caribbean Sea</td>
+            <td>4,396 [2023]</td>
+            <td>101</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">Falkland Islands</td>
+            <td>South America / South Atlantic Ocean</td>
+            <td>3,662 [2021]</td>
+            <td>12,173</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">Pitcairn Islands</td>
+            <td>Oceania / Pacific Ocean</td>
+            <td>35 [2023]</td>
+            <td>47</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">British Indian Ocean Territory</td>
+            <td>Asia / Indian Ocean</td>
+            <td>0</td>
+            <td>60</td>
+        </tr>
+          <tr>
+            <td style="font-weight:bold;">South Georgia and the South Sandwich Islands</td>
+            <td>Antarctica / South Atlantic Ocean</td>
+            <td>0</td>
+            <td>3,903</td>
+        </tr>
+          <tr>
+            <td style="font-weight:bold;">British Antarctic Territory</td>
+            <td>Antarctica</td>
+            <td>0</td>
+            <td>1,709,400</td>
+        </tr>
+        </table>
+        <p style="font-size:12px;">Source: <a target="_blank" href="https://en.wikipedia.org/wiki/British_Overseas_Territories" style="color:rgb(36, 144, 245);text-decoration:underline dotted;font-weight:bold;">Wikipedia</a></p>
+        </details>`,
+        France: `France is the 3rd largest country in Europe by land area, located in Western Europe. It is bordered by <country onclick="getCountry('Belgium')">Belgium</country> to the north, <country onclick="getCountry('Germany')">Germany</country> and <country onclick="getCountry('Luxembourg')">Luxembourg</country> to the northeast, <country onclick="getCountry('Switzerland')">Switzerland</country> to the east, <country onclick="getCountry('Italy')">Italy</country> and <country onclick="getCountry('Monaco')">Monaco</country> to the southeast, and <country onclick="getCountry('Spain')">Spain</country> and <country onclick="getCountry('Andorra')">Andorra</country> to the southwest. Its southern shores, including the island of Corsica, are on the Mediterranean Sea, with the Bay of Biscay to its west and the English Channel to the northwest. Its borders resemble roughly the shape of a hexagon. Its southwestern border with Spain and Andorra are defined by the Pyrenees mountain range. The tallest peak in the country, however, is Mont Blanc, standing 4808 m in the French Alps. The interior of France is mostly flat plains, and ancient uplands and hills in the northern regions, including the Ardennes forest. Along its southern Mediterranean shore are scenic beaches and coastline, with major cities like Marseille and Nice.<br><br>Apart from European France, the country has overseas territories all around the world, spanning 6 of the 7 continents. The most populated territory is the island of Réunion off the coast of Africa, while the largest inhabited territory by area is French Guiana in South America, through which it shares borders with Brazil and Suriname. French Guiana is also the most forested region in the world, with 96% forest cover. France also shares a tiny border with the <country onclick="getCountry('Netherlands')">Netherlands</country>, through the small Caribbean island of Sint Maarten / Saint Martin.
         <br><br><details>
             <summary style="font-weight:bold;font-size:20px;cursor:pointer;">Overseas Territories of France</summary>
         <br><table id="overseas">
             <tr>
             <th>Territory</th>
             <th>Continent / Location</th>
-            <th>Population (2023-2026)</th>
+            <th>Population (2026)</th>
             <th>Land Area (km²)</th>
         </tr>
         <tr>
@@ -935,37 +1055,37 @@ VaticanCity: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flag_of_V
         <tr>
             <td style="font-weight:bold;">French Polynesia</td>
             <td>Oceania / Pacific Ocean</td>
-            <td>279,515</td>
+            <td>279,515 [2025]</td>
             <td>3,521</td>
         </tr>
          <tr>
            <td style="font-weight:bold;">New Caledonia</td>
            <td>Oceania / Pacific Ocean</td>
-           <td>264,596</td>
+           <td>264,596 [2025]</td>
            <td>18,576</td>
         </tr>
         <tr>
             <td style="font-weight:bold;">Saint Martin</td>
             <td>North America / Caribbean Sea</td>
-            <td>31,160</td>
+            <td>31,160 [2023]</td>
             <td>53</td>
         </tr>
          <tr>
            <td style="font-weight:bold;">Wallis and Futuna</td>
            <td>Oceania / Pacific Ocean</td>
-           <td>	11,151</td>
+           <td>	11,151 [2023]</td>
            <td>142</td>
         </tr>
         <tr>
             <td style="font-weight:bold;">Saint Barthélemy</td>
             <td>North America / Caribbean Sea</td>
-            <td>10,660</td>
+            <td>10,660 [2023]</td>
             <td>25</td>
         </tr>
          <tr>
            <td style="font-weight:bold;">Saint Pierre and Miquelon</td>
            <td>North America / Gulf of St. Lawrence (Atlantic Ocean)</td>
-           <td>5,819</td>
+           <td>5,819 [2022]</td>
            <td>242</td>
         </tr>
         <tr>
@@ -983,14 +1103,14 @@ VaticanCity: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flag_of_V
         </table>
         <p style="font-size:12px;">Source: <a target="_blank" href="https://en.wikipedia.org/wiki/Overseas_France" style="color:rgb(36, 144, 245);text-decoration:underline dotted;font-weight:bold;">Wikipedia</a></p>
         </details>`,
-        Germany: `Germany is mainly built upon the banks of the Rhine and Danube rivers, with most of its major cities following their paths. It is located in central-northern Europe, and borders the <country onclick="getCountry('Netherlands')">Netherlands</country>, <country onclick="getCountry('Belgium')">Belgium</country>, <country onclick="getCountry('Luxembourg')">Luxembourg</country>, and <country onclick="getCountry('France')">France</country> to is west, <country onclick="getCountry('Denmark')">Denmark</country> to the north, <country onclick="getCountry('Poland')">Poland</country> and <country onclick="getCountry('Czechia')">Czechia</country> to the east, and <country onclick="getCountry('Switzerland')">Switzerland</country> and <country onclick="getCountry('Austria')">Austria</country> to the south. Its 9 borders is the most of any country in mainland Europe. Its southern border is mostly defined by the Alps, a central European mountain range featuring one of the continent's tallest peaks. Its highest point, the Zugspitze, stands 2,962 m tall in the northern Alps. It also has a bit of coastline on the Baltic Sea and North Sea, to its northeast and northwest, respectively. The Rhine and Danube rivers are two of Germany's most imporant rivers, and a lot of its major cities are on one of the two rivers, or their tributaries. The two rivers, with canals running through them, form a continuous ship route from the Black sea to the North Sea. However, its largest city, Berlin, is surprisingly not on any of these rivers, but rather on a much smaller river, situatued inland on plains. Berlin started as a minor trading post in the 12th century, when it wasn't a big city. It grew after the rise of the kingdom of Prussia, which Berlin was the capital of, making it the largest and most important city in Germany.`,
-        Spain: `Spain is located on the Iberian Peninsula of southwestern Europe, which it shares with <country onclick="getCountry('Portugal')">Portugal</country>. It shares a border with Portugal to its west, <country onclick="getCountry('France')">France</country> and <country onclick="getCountry('Andorra')">Andorra</country> to its northeast, the <country onclick="getCountry('UK')">United Kingdom</country> through the British territory of Gibraltar, and Morocco by the Spanish exclaves of Ceuta and Melilla. Spain also borders Morocco through the tiny Peñón de Vélez de la Gomera exclave, which used to be an island before a thunderstorm in 1930 brought sand to the area and created a long, sandy isthmus connecting the island to the mainland of Morocco! Today, its border with Morocco is only 85 m long, making it the shortest single continuous border segment between any two countries. Other than that, the mainland of Africa is only separated from Spain by the narrow Strait of Gibraltar, making the area a natural trading route between Europe and Africa for millenia. Spain has coastline on the Mediterranean sea to its east, along with the Balearic Islands, and coastline on the Bay of Biscay to its north. It also has shores on the Atlantic Ocean with its short mainland coastline, and the territory of the Canary Islands off the coast of Africa. Spain's northern border with France and Andorra is defined by the Pyrenees, and another extraordinary border can be seen here. Pheasant Island, in the Bidasoa river, is an uninhabited island that switches between being part of France and Spain, for 6 months of the year each! The island is politically classified as a "condominium," which is a type of land with shared custody between multiple countries. It exists because of the signing of the Treaty of the Pyrenees: the treaty that ended a series of wars between France and Spain, for which Pheasant Island was the meeting ground for. The two sides agreed that the meeting ground would be shared between both the countries. The highest point in Spain is actually not on its mainland, but Mount Teide, standing 3715 m tall on Tenerife in the Canary Islands. The highest point on the mainland is Mulhacén, located in the Sierra Nevada range of Andalusia in Spain, which is about 250 m shorter than Mt. Teide. Andalusia is a massive, hilly and mountainous region covering southern Spain, a result of millions of years of continental collisions, and the location of the most scenic landscapes in the country.`,
+        Germany: `Germany is mainly built upon the banks of the Rhine and Danube rivers, with most of its major cities following their paths. It is located in central-northern Europe, and borders the <country onclick="getCountry('Netherlands')">Netherlands</country>, <country onclick="getCountry('Belgium')">Belgium</country>, <country onclick="getCountry('Luxembourg')">Luxembourg</country>, and <country onclick="getCountry('France')">France</country> to is west, <country onclick="getCountry('Denmark')">Denmark</country> to the north, <country onclick="getCountry('Poland')">Poland</country> and <country onclick="getCountry('Czechia')">Czechia</country> to the east, and <country onclick="getCountry('Switzerland')">Switzerland</country> and <country onclick="getCountry('Austria')">Austria</country> to the south. Its 9 borders are the most of any country in mainland Europe. Its southern border is mostly defined by the Alps, a central European mountain range featuring one of the continent's tallest peaks. Its highest point, the Zugspitze, stands 2,962 m tall in the northern Alps. It also has a bit of coastline on the Baltic Sea and North Sea, to its northeast and northwest, respectively.<br><br>The Rhine and Danube rivers are two of Germany's most imporant rivers, and a lot of its major cities are on one of the two rivers, or their tributaries. The two rivers, with canals running through them, form a continuous ship route from the Black sea to the North Sea. However, its largest city, Berlin, is surprisingly not on any of these rivers, but rather on a much smaller river, situated on plains and wetlands. Berlin started as a minor trading post in the 12th century, when it wasn't a big city. It grew after the rise of the kingdom of Prussia, which Berlin was the capital of, making it the largest and most important city in Germany.`,
+        Spain: `Spain is located on the Iberian Peninsula of southwestern Europe, which it shares with <country onclick="getCountry('Portugal')">Portugal</country>. It shares a border with Portugal to its west, <country onclick="getCountry('France')">France</country> and <country onclick="getCountry('Andorra')">Andorra</country> to its northeast, the <country onclick="getCountry('UK')">United Kingdom</country> through the British territory of Gibraltar, and Morocco by the Spanish exclaves of Ceuta and Melilla. Spain also borders Morocco through the tiny Peñón de Vélez de la Gomera exclave, which used to be an island before a thunderstorm in 1930 brought sand to the area and created a long, sandy isthmus connecting the island to the mainland of Morocco! Today, its border with Morocco is only 85 m long, making it the shortest single continuous border segment between any two countries.<br><br>Other than that, the mainland of Africa is only separated from Spain by the narrow Strait of Gibraltar, making the area a natural trading route between Europe and Africa for millenia. Spain has coastline on the Mediterranean sea to its east, along with the Balearic Islands, and coastline on the Bay of Biscay to its north. It also has shores on the Atlantic Ocean with its short mainland coastline, and the territory of the Canary Islands off the coast of Africa. Spain's northern border with France and Andorra is defined by the Pyrenees, and another extraordinary border can be seen here.<br><br>Pheasant Island, in the Bidasoa river, is an uninhabited island that switches between being part of France and Spain, for 6 months of the year each! The island is politically classified as a "condominium," which is a type of land with shared custody between multiple countries. It exists because of the signing of the Treaty of the Pyrenees: the treaty that ended a series of wars between France and Spain, for which Pheasant Island was the meeting ground for. The two sides agreed that the meeting ground would be shared between both the countries.<br><br>The highest point in Spain is actually not on its mainland, but Mount Teide, standing 3715 m tall on Tenerife in the Canary Islands. The highest point on the mainland is Mulhacén, located in the Sierra Nevada range of Andalusia in Spain, which is about 250 m shorter than Mt. Teide. Andalusia is a massive, hilly and mountainous region covering southern Spain, a result of millions of years of continental collisions, and the location of the most scenic landscapes in the country.`,
     };
     let geoimg = {
         UK: "https://cdn.ama.ab.ca/amatravelinternal/articles/images/guide-to-scotland-social.jpg",
         France: "https://media.timeout.com/images/106223554/750/562/image.jpg",
         Germany: "https://alpaddict.com/wp-content/uploads/2020/04/Neuschwanstein.jpeg.webp",
-        Spain: "https://image.jimcdn.com/app/cms/image/transf/none/path/sa6549607c78f5c11/image/ic7eb6432b311105a/version/1585067309/best-places-to-visit-in-spain-ronda-copyright-sean-pavone-european-best-destinations.jpg", 
+        Spain: "https://www.theolivepress.es/wp-content/uploads/2019/02/High-frontier.jpg", 
     };
     let topcities = {
         UK1: "London", UK2: "Birmingham", UK3: "Glasgow", UK4: "Leeds", UK5: "Liverpool", UK6: "Sheffield",
@@ -1018,6 +1138,8 @@ VaticanCity: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flag_of_V
         Franceimg: "https://cdn.britannica.com/40/179840-138-F5220172/Charlemagne-Overview-reign-conquest-Saxons.jpg?w=800&h=450&c=crop",
         Germany: `As for the name of most European countries, the English name <i>Germany</i> comes from the Romans. Prior to the Roman invasion of the land, what is today Germany was home to a number of tribes, whom the Romans called the <i>Germani</i>, and their land, <i>Germania</i>. The origins of the word <i>Germani</i> are debated, though a lot of linguists believe the term came from a <i>Gallic</i> language, a <i>Celtic</i> language spoken in what is today <country onclick="getCountry('France')">France</country> and <country onclick="getCountry('Belgium')">Belgium</country>. The word <i>Germania</i> came into modern English as <i>Germany</i>. However, the German word for their land is <i>Deutschland</i> (pronounced <i>doych-land</i>). This comes from the <i>Old High German</i> word <i>diutisc</i>, meaning <i>of the people</i>. The word <i>diutisc</i> comes from the word <i>diot</i>, meaning <i>folk</i> in the <i>West Frankish</i> language that was spoken in today's northern France by the <i>Franks</i>.`,
         Germanyimg: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Imperium_Romanum_Germania.png/500px-Imperium_Romanum_Germania.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+        Spain: `The English word <i>Spain</i>, or the Spanish word for their country, <i>España</i>, both derive from the Latin and Ancient Roman term <i>Hispania</i>, which the Romans used for the region of <i>Iberia</i>, what is today the <i>Iberian Peninsula</i>. The exact origin of the word <i>Hispania</i> is unknown or uncertain, but most linguists point to the <i>Phoenicians</i>, who used a similar term for the land.`,
+        Spainimg: "https://cdn.britannica.com/58/244558-050-17126EC6/Locator-map-Hispania.jpg",
     };
     let languages = {
         UK: `English is by far the most widely spoken language in the United Kingdom, especially in the country of England. Although the UK does not have a legally declared official language, English is the <i>de facto</i> language of the country. 
@@ -1091,6 +1213,30 @@ VaticanCity: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flag_of_V
         </tr>
         `,
         Germanyimg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlUBlhWS0IKSZZ-xQFN1OhHMrdYOgEk-TMQFsEjuEbEyV8bdzXX5x6rPM&s=10",
+        Spain: `The official language of the country is <i>Spanish</i>, officially <i>Castilian Spanish</i>, which originated from the historical kindgom of Castile. A lesser known fact about the Spanish language is that it has been heavily influenced by Arabic, due to historical factors. Linguists predict that about 8% of Spanish vocabulary comes from the Arabic language. The Arabic influence on the language started with the conquest of the Iberian peninsula by the <i>Umayyad Caliphate</i>, an Islamic north-african kingdom, whose rule continued for about 800 years. Spanish came from <i>Vulgar Latin</i>, which was the term for <i>Later Latin</i> spoken approximately during the 3rd century. It evolved into <i>Old Castilian</i>. The Islamic rule over the peninsula brought advanced agriculture, architecture, mathematics, and medicine to the region, along with the foundation of several universities. Over the next centuries, the Christian kingdoms of the northern peninsula tried to claim the conquered land, with a series of wars and campaigns known as the <i>Reconquista of Spain</i>, which officially ended in 1492. By then, Arabic had completely changed Spanish. Today, most words in Spanish starting with al- are most likely of Arabic origin. Even most Arabic place names stayed. <i>Andalusia</i>, for example, comes from the Arabic <i>Al-Andalus</i>. And with the Spanish empire expanding across the Atlantic Ocean, these Arabic names were passed on to the Americas; for example, the Mexican city of <i>Guadalajara</i> comes from the Arabic <i>wadi al-hijara</i>, meaning <i>valley of stones</i>.<br><br>Despite Spanish being the only official language, many regional languages are spoken across the country. <i>Catalan</i> is spoken in the northeastern region of Catalonia, Valencia, and the Balearic Islands, and is also the official language of the micronation of <country onclick="getCountry('Andorra')">Andorra</country>. <i>Galician</i> is spoken in the northwestern regions, and is similar to Portuguese. The most interesting of the languages of Spain is <i>Basque</i>, which is a completely isolated language. Most of Spain's languages, including Spanish, are part of the <i>Romance Language Family Branch</i>, under the <i>Indo-European Language Family</i>. Basque, however, is not closely related to any language or language family! It is mainly spoken in the northern regions of Spain, in the Basque Country.`,
+        Spainimg: "https://upload.wikimedia.org/wikipedia/commons/4/43/Feito_her%C3%B3ico_de_Duarte_de_Almeida%2C_o_Decepado.png",
+        Spaintable: `
+        <tr>
+            <th>English</th>
+            <th>Spanish</th>
+            <th>Catalan</th>
+            <th>Galician</th>
+            <th>Basque</th>
+        </tr>
+        <tr>
+           <td>Hello</td>
+           <td>Hola</th>
+            <td>Hola</td>
+           <td>Ola</th>
+            <td>Kaixo</td>
+        </tr>
+        <tr>
+            <td>One, Two, Three</td>
+            <td>Uno, Dos, Tres</td>
+            <td>Un, Dos, Tres</td>
+           <td>Un, Dous, Tres</th>
+            <td>Bat, Bi, Hiru</td>
+        </tr>`,
     };
     let tohide;
     if (countryname == 'Cyprus') {
@@ -1604,7 +1750,7 @@ function back() {
     <p id="etym" style="font-size:18px;">Historians and Linguists can't exactly point out where the word "Europe" comes from, but there are a few convincing leading theories. A lot of them point to the ancient Greeks, who linguists think combined the words <i>eurys</i> and <i>ops</i>, literally meaning "wide-faced," or "wide-gazing." The name was said to be given as a description to the region's vast shores as seen from the perspective of the ancient Greeks. Many also believe the region was named by the ancient Greeks after their goddess <i>Europa</i>. A different theory points to the ancient Mesopotamians. Their word <i>erebu</i> meant sunset, and they named the region to their west as the place where the Sun descended. Linguists also believe the roots of the word <a href="asia.html">Asia</a> come from their word for sunrise, <i>asu</i>.</p>
 </div>
     <div class="rights imagediv">
-    <img style="border-bottom-left-radius:0px;" id="etymimg" class="image" src="https://images.ctfassets.net/q60gmaba8x5v/13bykKJqb3ykw5kLw6fCYI/451fd89ba47dcca675bd90d541bef844/__1987_wurde_die_Akropolis_Athens_Teil_des_UNESCO-Welterbes._22.jpg">
+    <img style="border-bottom-left-radius:0px;max-height:100vh;" id="etymimg" class="image" src="https://images.ctfassets.net/q60gmaba8x5v/13bykKJqb3ykw5kLw6fCYI/451fd89ba47dcca675bd90d541bef844/__1987_wurde_die_Akropolis_Athens_Teil_des_UNESCO-Welterbes._22.jpg">
 </div>
 </div>
 <hr style="margin-top:-1px;margin-bottom:-0px;">
@@ -1649,6 +1795,6 @@ function back() {
 
 
     <div class="rights imagediv">
-    <img style="border-top-left-radius:0px;" id="langimg" class="image" src="https://dialogueuk.com/wp-content/uploads/2022/11/AdobeStock_330625360-768x512-1.jpeg">
+    <img style="border-top-left-radius:0px;max-height:100vh;" id="langimg" class="image" src="https://dialogueuk.com/wp-content/uploads/2022/11/AdobeStock_330625360-768x512-1.jpeg">
 </div>
 </div>
