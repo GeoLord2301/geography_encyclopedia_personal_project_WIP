@@ -22,14 +22,15 @@
     #bottom {
         margin-left:0px;
         margin-top:85vh;
-        background-color:white;
+        background-color:rgb(14, 18, 29, 0.9);
+        border:2px solid white;
         overflow:hidden;
         border-radius:100px;
         padding:0;
         position:fixed;
         z-index:1000;
         bottom:10px;
-        box-shadow:0 2px 20px rgb(18, 143, 87);
+        box-shadow:0 1px 5px white;
     }
     ul li{
         float:left;
@@ -50,6 +51,16 @@
         font-size:20px;
         display:block;
     }
+    #bottom li a b {
+        padding-left:20px;
+        padding-right:20px;
+        padding-top:20px;
+        padding-bottom:20px;
+        color:white;
+        text-align:center;
+        font-size:20px;
+        display:block;
+    }
     ul li a img {
         padding-top:12px;
         padding-left:20px;
@@ -59,6 +70,14 @@
     ul li a b:hover {
         background-color:rgb(18, 143, 87);
         color:white;
+    }
+    #bottom li a img:hover {
+        background-color:rgb(49, 53, 68, 0.5);
+        color:white;
+    }
+    #bottom li a img {
+        padding-bottom:20px;
+        margin-top:12px;
     }
     #top th, #top td {
         border-collapse:separate;
@@ -270,13 +289,15 @@
     </head>
     <body style="color:white;margin-left:60px;margin-right:60px;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; background-color:rgb(14, 18, 29);">
     <p id="pagetop"></p>    
-    <ul style="width:99vw;margin-left:-53px;">
+    <div style="display:flex;width:100vw;align-items:center;justify-content:center;margin-left:-60px;">
+    <ul style="width:99vw;">
     <li title="Terranium"><a href="index.html"><img src="/Favicon.svg" height="40px" style="margin-left:7px;"></a></li>
     <li title="Home"><a href="index.html"><b>Home</b></a></li>
     <li title="About"><a href="about.html"><b>About</b></a></li>
     <li title="Maps"><a href="map.html"><b>Maps</b></a></li>
     <li title="News"><a href="news.html"><b>News</b></a></li>
 </ul>
+</div>
 <hr style="margin:50px 0;">
 
 <a id="back" onclick="back()" href="map.html" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:20px;text-decoration:none;">< Maps</a>
@@ -1784,7 +1805,7 @@ function back() {
         </tr>
         <tr>
            <td>Hello</td>
-           <td>Bonjour</th>
+           <td>Bonjour</td>
            <td>Hallo</td>
            <td>Dia Duit</td>
            <td><p style="margin-top:10px;">Привет</p><p style="font-size:10px;margin-top:-13px;">Privet</p></td>
@@ -1811,11 +1832,11 @@ function back() {
     <img style="border-top-left-radius:0px;max-height:100vh;" id="langimg" class="image" src="https://dialogueuk.com/wp-content/uploads/2022/11/AdobeStock_330625360-768x512-1.jpeg">
 </div>
 </div>
-<div style="display:flex;width=100vw;align-items:center;justify-content:center;">
-<ul id="bottom" style="width:29vw;display:flex;justify-content:center">
-    <li title="Top"><a href="#pagetop"><b>Top</b></a></li>
-    <li title="Geo"><a href="#geoinfo"><b>Geo</b></a></li>
-    <li title="Cities"><a href="#cities"><b>Cities</b></a></li>
-    <li title="Language"><a href="#langetym"><b>Language</b></a></li>
+<div style="display:flex;width:100vw;align-items:center;justify-content:center;margin-left:-60px;">
+<ul id="bottom" style="margin-top:88vh;width:auto;padding-inline:25px;display:flex;justify-content:center;height:40px;align-items:center;">
+    <li title="Top"><a href="#pagetop"><img src="top.svg" height="25px"></a></li>
+    <li title="Geo"><a href="#geoinfo"><img src="geo.svg" height="25px"></a></li>
+    <li title="Cities"><a href="#cities"><img src="cities.svg" height="25px"></a></li>
+    <li title="Language"><a href="#langetym"><img src="language.svg" height="25px"></a></li>
 </ul>
 </div>
