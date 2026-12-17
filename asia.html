@@ -301,6 +301,7 @@
 <hr style="margin:50px 0;">
 <a id="back" onclick="back()" href="map.html" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:20px;text-decoration:none;">< Maps</a>
 <input id="searchbar" list="searchcountry" style="margin-left:18px;width:250px;color:rgb(18, 143, 87);border:2px dashed white;border-radius:100px;padding:10px;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif" type="text" placeholder="search for a country in asia">
+<button id="searchbtn" style="margin-left:-37px;background-color:rgb(18, 143, 87);border-radius:100000000px;border:none;padding:7px;padding-left:9px;padding-right:9px;"><img src="https://uxwing.com/wp-content/themes/uxwing/download/user-interface/search-magnifying-glass-white-icon.png" height="12px" width="12px"></button>
 <script>
     const randomized = {
         1: `search for a country in asia`,
@@ -315,65 +316,85 @@
     }, 3000);
 </script>
 <datalist id="searchcountry">
-    <option>Albania</option>
-<option>Andorra</option>
-<option>Austria</option>
-<option>Belarus</option>
-<option>Belgium</option>
-<option>Bosnia and Herzegovina</option>
-<option>Bulgaria</option>
-<option>Croatia</option>
-<option>Cyprus</option>
-<option>Czechia</option>
-<option>Denmark</option>
-<option>Estonia</option>
-<option>Finland</option>
-<option>France</option>
-<option>Germany</option>
-<option>Greece</option>
-<option>Hungary</option>
-<option>Iceland</option>
-<option>Ireland</option>
-<option>Italy</option>
-<option>Kosovo</option>
-<option>Latvia</option>
-<option>Liechtenstein</option>
-<option>Lithuania</option>
-<option>Luxembourg</option>
-<option>Malta</option>
-<option>Moldova</option>
-<option>Monaco</option>
-<option>Montenegro</option>
-<option>Netherlands</option>
-<option>North Macedonia</option>
-<option>Norway</option>
-<option>Poland</option>
-<option>Portugal</option>
-<option>Romania</option>
+    <option>India</option>
+<option>China</option>
+<option>Indonesia</option>
+<option>Pakistan</option>
+<option>Bangladesh</option>
 <option>Russia</option>
-<option>San Marino</option>
-<option>Serbia</option>
-<option>Slovakia</option>
-<option>Slovenia</option>
-<option>Spain</option>
-<option>Sweden</option>
-<option>Switzerland</option>
+<option>Japan</option>
+<option>Philippines</option>
+<option>Vietnam</option>
+<option>Iran</option>
 <option>Turkey</option>
-<option>Ukraine</option>
-<option>United Kingdom</option>
-<option>Vatican City</option>
+<option>Thailand</option>
+<option>Myanmar</option>
+<option>South Korea</option>
+<option>Iraq</option>
+<option>Afghanistan</option>
+<option>Yemen</option>
+<option>Uzbekistan</option>
+<option>Malaysia</option>
+<option>Saudi Arabia</option>
+<option>Nepal</option>
+<option>North Korea</option>
+<option>Syria</option>
+<option>Sri Lanka</option>
+<option>Taiwan</option>
+<option>Kazakhstan</option>
+<option>Cambodia</option>
+<option>Jordan</option>
+<option>UAE</option>
+<option>Tajikistan</option>
+<option>Azerbaijan</option>
+<option>Israel</option>
+<option>Laos</option>
+<option>Turkmenistan</option>
+<option>Kyrgyzstan</option>
+<option>Hong Kong</option>
+<option>Singapore</option>
+<option>Lebanon</option>
+<option>Palestine</option>
+<option>Oman</option>
+<option>Kuwait</option>
+<option>Georgia</option>
+<option>Mongolia</option>
+<option>Qatar</option>
+<option>Armenia</option>
+<option>Bahrain</option>
+<option>Timor-Leste</option>
+<option>Cyprus</option>
+<option>Bhutan</option>
+<option>Macao</option>
+<option>Maldives</option>
+<option>Brunei</option>
 </datalist>
 <script>
-const searchcountries = ['Albania', 'Andorra', 'Austria', 'Belarus', 'Belgium', 'Bosnia and Herzegovina', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Iceland', 'Ireland', 'Italy', 'Kosovo', 'Latvia', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Malta', 'Moldova', 'Monaco', 'Montenegro', 'Netherlands', 'North Macedonia', 'Norway', 'Poland', 'Portugal', 'Romania', 'Russia', 'San Marino', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'Turkey', 'Ukraine', 'United Kingdom', 'Vatican City',]
+const searchcountries = ['Afghanistan', 'Armenia', 'Azerbaijan', 'Bahrain', 'Bangladesh', 'Bhutan', 'Brunei', 'Cambodia', 'China', 'Cyprus', 'Georgia', 'Hong Kong', 'India', 'Indonesia', 'Iran', 'Iraq', 'Israel', 'Japan', 'Jordan', 'Kazakhstan', 'Kuwait', 'Kyrgyzstan', 'Laos', 'Lebanon', 'Macao', 'Malaysia', 'Maldives', 'Mongolia', 'Myanmar', 'Nepal', 'North Korea', 'Oman', 'Pakistan', 'Palestine', 'Philippines', 'Qatar', 'Russia', 'Saudi Arabia', 'Singapore', 'South Korea', 'Sri Lanka', 'Syria', 'Taiwan', 'Tajikistan', 'Thailand', 'Timor-Leste', 'Turkey', 'Turkmenistan', 'UAE', 'Uzbekistan', 'Vietnam', 'Yemen',]
 const input = document.getElementById('searchbar');
-    input.addEventListener("keypress", function(enter) {
+const button = document.getElementById('searchbtn');
+
+    button.addEventListener("click", function(enter) {
+    
+        if (searchcountries.includes(input.value)) {
+            if (input.value == "Timor-Leste") {
+                getCountry('TimorLeste');
+            } else {
+            let value = input.value;
+            let refinedvalue = value.replace(" ", "")
+            getCountry(refinedvalue);
+            };
+        } else {
+        alert("Please select a country from the list provided.");
+        };
+    });
+
+    input.addEventListener("keydown", function(enter) {
     
     if (event.key === "Enter") {
         if (searchcountries.includes(input.value)) {
-            if (input.value == "Bosnia and Herzegovina") {
-                getCountry('BosniaAndHerzegovina');
-            } else  if (input.value == "United Kingdom") {
-                getCountry('UK');
+            if (input.value == "Timor-Leste") {
+                getCountry('TimorLeste');
             } else {
             let value = input.value;
             let refinedvalue = value.replace(" ", "")
@@ -399,10 +420,10 @@ const input = document.getElementById('searchbar');
         <th id="capital">Countries</th>
     </tr>
     <tr>
-        <td title="Click to copy text" id="area" style="cursor:pointer" onclick="copyarea()">10,186,000</td>
-        <td title="Click to copy text" id="gdp" style="cursor:pointer" onclick="copygdp()">US $32.3Tr</td>
-        <td title="Click to copy text" id="pop" style="cursor:pointer" onclick="copypop()">743,482,361</td>
-        <td style="cursor:pointer" onclick="copycap()" id="cap">44 full, 3 partial</td>
+        <td title="Click to copy text" id="area" style="cursor:pointer" onclick="copyarea()">44,048,311</td>
+        <td title="Click to copy text" id="gdp" style="cursor:pointer" onclick="copygdp()">US $46.1 trillion</td>
+        <td title="Click to copy text" id="pop" style="cursor:pointer" onclick="copypop()">4,863,327,395</td>
+        <td style="cursor:pointer" onclick="copycap()" id="cap">49</td>
     </tr>
 
 </table>
@@ -496,40 +517,357 @@ achievements, like the world's tallest skyscraper. It is arguably the most impor
 
 function getCountry(countryname) {
     let area = {
-
+        India: "2,973,193",
+China: "9,326,410",
+Indonesia: "1,811,569",
+Pakistan: "856,692",
+Bangladesh: "130,170",
+Russia: "16,377,742",
+Japan: "364,485",
+Philippines: "298,170",
+Vietnam: "310,070",
+Iran: "1,531,595",
+Turkey: "769,632",
+Thailand: "510,890",
+Myanmar: "653,508",
+SouthKorea: "96,920",
+Iraq: "437,367",
+Afghanistan: "652,230",
+Yemen: "527,968",
+Uzbekistan: "425,400",
+Malaysia: "328,657",
+SaudiArabia: "2,149,690",
+Nepal: "143,351",
+NorthKorea: "120,408",
+Syria: "185,887",
+SriLanka: "64,630",
+Taiwan: "32,260",
+Kazakhstan: "2,699,700",
+Cambodia: "176,515",
+Jordan: "88,802",
+UAE: "83,600",
+Tajikistan: "141,510",
+Azerbaijan: "82,629",
+Israel: "21,497",
+Laos: "230,800",
+Turkmenistan: "469,930",
+Kyrgyzstan: "191,801",
+HongKong: "1,073",
+Singapore: "744",
+Lebanon: "10,230",
+Palestine: "6,000",
+Oman: "309,500",
+Kuwait: "17,818",
+Georgia: "69,700",
+Mongolia: "1,553,556",
+Qatar: "11,586",
+Armenia: "28,203",
+Bahrain: "760",
+TimorLeste: "14,874",
+Cyprus: "9,241",
+Bhutan: "38,394",
+Macao: "33",
+Maldives: "298",
+Brunei: "5,265"
     };
     let gdp = {
        
     };
     let info = {
-
-        };
+        Russia: `Russia is, by far, the largest country in the world by total area and land area, almost twice the size of the Canada, the 2nd largest by total area. It is also home to 143 million people, the 9th highest of any country, but that is still a relatively small number compared to the land it controls, giving it a population density of only about 9 people. This is largely because of Siberia, the vast territory of the Asian part of Russia east of the Ural range, which makes up only 30% of the population because of its extreme cold conditions and permafrost. Siberia by itself would still be largest country in the world. Russia's size is unimaginably large; it takes up about 11% of all the land on Earth! That, in fact, makes its west-to-east length area longer than the diameter of the Moon and two Plutos, combined! Russia is a transcontinental country, spanning all of northern Asia and most of northern Europe. It is often considered mainly a part of Europe because of its culture, and because 70% of its people stay on the European side.`,
+        Turkey: `The country formerly known as Turkey officially changed its name to Türkiye in 2022, being one of the most recent countries to change their name. Türkiye is one of the two geographically transcontinental countries between Europe and Asia. It is also the second most populous in Europe, right after <country onclick="getCountry('Russia')">Russia</country>, and is home to the largest city in Europe, Istanbul. It is home to 15 million people, and sits right on the geological border between the two continents, making it the only transcontinental major city in the world. It has also been one of the world's most important cities throughout history, being the capital of great empires like the Ottoman and the Byzantine, under the name of Constantinople. Because of this, people often assume Istanbul as the capital city of Türkiye; however, contrary to popular belief, the actual capital is the far smaller city of Ankara. Additionally, Türkiye is also known for its deep history and culture, and its unique and delicious cuisine!`,
+    
+    };
     let pop = {
-      
+      India: "1,476,625,576",
+China: "1,412,914,089",
+Indonesia: "287,886,782",
+Pakistan: "259,299,792",
+Bangladesh: "177,818,044",
+Russia: "143,394,458",
+Japan: "122,427,731",
+Philippines: "117,724,472",
+Vietnam: "102,177,431",
+Iran: "93,168,497",
+Turkey: "87,926,082",
+Thailand: "71,559,614",
+Myanmar: "55,184,819",
+SouthKorea: "51,600,388",
+Iraq: "48,007,437",
+Afghanistan: "45,047,068",
+Yemen: "42,961,653",
+Uzbekistan: "37,724,223",
+Malaysia: "36,385,115",
+SaudiArabia: "35,165,787",
+Nepal: "29,629,410",
+NorthKorea: "26,633,691",
+Syria: "26,472,497",
+SriLanka: "23,348,315",
+Taiwan: "23,011,292",
+Kazakhstan: "21,083,626",
+Cambodia: "18,051,219",
+Jordan: "11,589,532",
+UAE: "11,574,682",
+Tajikistan: "10,978,598",
+Azerbaijan: "10,454,855",
+Israel: "9,647,689",
+Laos: "7,974,018",
+Turkmenistan: "7,736,632",
+Kyrgyzstan: "7,400,464",
+HongKong: "7,378,602",
+Singapore: "5,905,748",
+Lebanon: "5,897,467",
+Palestine: "5,692,790",
+Oman: "5,671,458",
+Kuwait: "5,102,773",
+Georgia: "3,804,642",
+Mongolia: "3,556,798",
+Qatar: "3,173,559",
+Armenia: "2,930,915",
+Bahrain: "1,675,572",
+TimorLeste: "1,436,923",
+Cyprus: "1,382,334",
+Bhutan: "802,214",
+Macao: "723,188",
+Maldives: "531,517",
+Brunei: "469,775"
     };
     let names = {
-     
+        India: "India",
+China: "China",
+Indonesia: "Indonesia",
+Pakistan: "Pakistan",
+Bangladesh: "Bangladesh",
+Russia: "Russia",
+Japan: "Japan",
+Philippines: "Philippines",
+Vietnam: "Vietnam",
+Iran: "Iran",
+Turkey: "Türkiye",
+Thailand: "Thailand",
+Myanmar: "Myanmar",
+SouthKorea: "South Korea",
+Iraq: "Iraq",
+Afghanistan: "Afghanistan",
+Yemen: "Yemen",
+Uzbekistan: "Uzbekistan",
+Malaysia: "Malaysia",
+SaudiArabia: "Saudi Arabia",
+Nepal: "Nepal",
+NorthKorea: "North Korea",
+Syria: "Syria",
+SriLanka: "Sri Lanka",
+Taiwan: "Taiwan",
+Kazakhstan: "Kazakhstan",
+Cambodia: "Cambodia",
+Jordan: "Jordan",
+UAE: "UAE",
+Tajikistan: "Tajikistan",
+Azerbaijan: "Azerbaijan",
+Israel: "Israel",
+Laos: "Laos",
+Turkmenistan: "Turkmenistan",
+Kyrgyzstan: "Kyrgyzstan",
+HongKong: "Hong Kong",
+Singapore: "Singapore",
+Lebanon: "Lebanon",
+Palestine: "Palestine",
+Oman: "Oman",
+Kuwait: "Kuwait",
+Georgia: "Georgia",
+Mongolia: "Mongolia",
+Qatar: "Qatar",
+Armenia: "Armenia",
+Bahrain: "Bahrain",
+TimorLeste: "Timor-Leste",
+Cyprus: "Cyprus",
+Bhutan: "Bhutan",
+Macao: "Macao",
+Maldives: "Maldives",
+Brunei: "Brunei",
     };
     let caps = {
-        
+        India: "New Delhi",
+China: "Beijing",
+Indonesia: "Jakarta",
+Pakistan: "Islamabad",
+Bangladesh: "Dhaka",
+Russia: "Moscow",
+Japan: "Tokyo",
+Philippines: "Manila",
+Vietnam: "Hanoi",
+Iran: "Tehran",
+Turkey: "Ankara",
+Thailand: "Bangkok",
+Myanmar: "Naypyidaw",
+SouthKorea: "Seoul",
+Iraq: "Baghdad",
+Afghanistan: "Kabul",
+Yemen: "Sana'a",
+Uzbekistan: "Tashkent",
+Malaysia: "Kuala Lumpur, Putrajaya",
+SaudiArabia: "Riyadh",
+Nepal: "Kathmandu",
+NorthKorea: "Pyongyang",
+Syria: "Damascus",
+SriLanka: "Sri Jayawardenepura Kotte",
+Taiwan: "Taipei",
+Kazakhstan: "Astana",
+Cambodia: "Phnom Penh",
+Jordan: "Amman",
+UAE: "Abu Dhabi",
+Tajikistan: "Dushanbe",
+Azerbaijan: "Baku",
+Israel: "Jerusalem",
+Laos: "Vientiane",
+Turkmenistan: "Ashgabat",
+Kyrgyzstan: "Bishkek",
+HongKong: "Hong Kong",
+Singapore: "Singapore",
+Lebanon: "Beirut",
+Palestine: "Ramallah",
+Oman: "Muscat",
+Kuwait: "Kuwait City",
+Georgia: "Tbilisi",
+Mongolia: "Ulaanbaatar",
+Qatar: "Doha",
+Armenia: "Yerevan",
+Bahrain: "Manama",
+TimorLeste: "Dili",
+Cyprus: "Nicosia",
+Bhutan: "Thimphu",
+Macao: "Macao",
+Maldives: "Malé",
+Brunei: "Bandar Seri Begawan",
     };
     let flag = {
-
+        India: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaH006yfbc-IEhzRhIjI5ZR9OjgqbM6ZyAAsx4Fg43Fg&s",
+China: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_the_People%27s_Republic_of_China.svg/250px-Flag_of_the_People%27s_Republic_of_China.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+Indonesia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Indonesia.svg/1280px-Flag_of_Indonesia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Pakistan: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReGXHhQ94Hx7inYcaI2Jrghh8tOWgPt8HTWnGqiwcZQw&s=10",
+Bangladesh: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Flag_of_Bangladesh.svg/1280px-Flag_of_Bangladesh.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Russia: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxBveP1HmHzFcAy9JephFV-SqMfbIZ-zJoK-MN_uh2VA&s",
+Japan: "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/Flag_of_Japan.svg/1280px-Flag_of_Japan.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Philippines: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Flag_of_the_Philippines.svg/330px-Flag_of_the_Philippines.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+Vietnam: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNpVHURZeP29g9CsmniCwuMSr1HV8YxwEUALZakxx3YQ&s=10",
+Iran: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Flag_of_Iran.svg/330px-Flag_of_Iran.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+Turkey: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Flag_of_Turkey.svg/1280px-Flag_of_Turkey.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Thailand: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_Thailand.svg/1280px-Flag_of_Thailand.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Myanmar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUybgkciNsJ5xJcAN_NFRMUGeShrBGziRBrUl2sh_XuQ&s=10",
+SouthKorea: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSq2b3t-pIiTGFamKM0kf4Hs-ymEADsUK2yuzznkCc0uw&s",
+Iraq: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Flag_of_Iraq.svg/1280px-Flag_of_Iraq.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Afghanistan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Flag_of_Afghanistan_%282013%E2%80%932021%29.svg/330px-Flag_of_Afghanistan_%282013%E2%80%932021%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+Yemen: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Flag_of_Yemen.svg/1280px-Flag_of_Yemen.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Uzbekistan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Flag_of_Uzbekistan.svg/1280px-Flag_of_Uzbekistan.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Malaysia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Flag_of_Malaysia.svg/1280px-Flag_of_Malaysia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+SaudiArabia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/1280px-Flag_of_Saudi_Arabia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Nepal: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Flag_of_Nepal.svg/1280px-Flag_of_Nepal.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+NorthKorea: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_North_Korea_%28Naenara_Oct_2026%29.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+Syria: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Flag_of_Syria_%282025-%29.svg/1280px-Flag_of_Syria_%282025-%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+SriLanka: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/1280px-Flag_of_Sri_Lanka.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Taiwan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Flag_of_the_Republic_of_China.svg/1280px-Flag_of_the_Republic_of_China.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Kazakhstan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Flag_of_Kazakhstan.svg/1280px-Flag_of_Kazakhstan.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Cambodia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_Cambodia.svg/1280px-Flag_of_Cambodia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Jordan: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdf2kFXt3qPoojOJl7OduKt5a1Yy1RZ6dtVe9Ty26zyw&s=10",
+UAE: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_United_Arab_Emirates.svg/1280px-Flag_of_the_United_Arab_Emirates.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Tajikistan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Flag_of_Tajikistan.svg/1280px-Flag_of_Tajikistan.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Azerbaijan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Flag_of_Azerbaijan.svg/1280px-Flag_of_Azerbaijan.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Israel: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Flag_of_Israel.svg/1280px-Flag_of_Israel.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Laos: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Flag_of_Laos.svg/1280px-Flag_of_Laos.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Turkmenistan: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIKbhEoMTUVPf7yDDnV1QP93fAMWU4m6JMdCSC6ZXZcA&s=10",
+Kyrgyzstan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Flag_of_Kyrgyzstan.svg/1280px-Flag_of_Kyrgyzstan.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+HongKong: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSD1WBh0Dd4Qs-QGKn_ljfVKGMZAowZgYMERBnixuzgGQ&s=10",
+Singapore: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Singapore.svg/1280px-Flag_of_Singapore.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Lebanon: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Flag_of_Lebanon.svg/1280px-Flag_of_Lebanon.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Palestine: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Palestine.svg/1280px-Flag_of_Palestine.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Oman: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Flag_of_Oman.svg/1280px-Flag_of_Oman.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Kuwait: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Flag_of_Kuwait.svg/1280px-Flag_of_Kuwait.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Georgia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Flag_of_Georgia.svg/1280px-Flag_of_Georgia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Mongolia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Mongolia.svg/1280px-Flag_of_Mongolia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Qatar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Flag_of_Qatar.svg/1280px-Flag_of_Qatar.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Armenia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_Armenia.svg/330px-Flag_of_Armenia.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+Bahrain: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Flag_of_Bahrain.svg/1280px-Flag_of_Bahrain.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+TimorLeste: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Flag_of_East_Timor.svg/330px-Flag_of_East_Timor.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+Cyprus: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Flag_of_Cyprus.svg/1280px-Flag_of_Cyprus.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Bhutan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Flag_of_Bhutan.svg/1280px-Flag_of_Bhutan.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Macao: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_Macau.svg/1280px-Flag_of_Macau.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Maldives: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Flag_of_Maldives.svg/1280px-Flag_of_Maldives.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Brunei: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Flag_of_Brunei.svg/1280px-Flag_of_Brunei.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
         };
     let geo = {
-
+        Russia: `Russia is the largest country in the world, and thanks to its span across two continents, it shares a land border with 14 other countries - tied with China for the most land borders of any country! It shares its long southern border with North Korea, China, Mongolia, Kazakhstan, Azerbaijan, and Georgia, in Asia. In Europe, it borders <country onclick="getCountry('Ukraine')">Ukraine</country> to its southwest, though its borders are disputed with territories like Crimea, which it annexed in 2014, and with its ongoing war against the country. It borders <country onclick="getCountry('Belarus')">Belarus</country>, and the Baltic nations of <country onclick="getCountry('Latvia')">Latvia</country> and <country onclick="getCountry('Estonia')">Estonia</country>, and <country onclick="getCountry('Finland')">Finland</country> and <country onclick="getCountry('Norway')">Norway</country> to its west. Additionally, it also borders <country onclick="getCountry('Poland')">Poland</country> and <country onclick="getCountry('Lithuania')">Lithuania</country> through its exclave of Kaliningrad on the south Baltic sea. Most of these bordering nations were formed after the collapse of the Soviet Union. In addition, it also shares maritime borders with the United States of America via the Bering Strait, and with Japan with its island of Sakhalin.<br><br>Its longest coastline is to its north with several seas of the Arctic Ocean, including the Chukchi, the East Siberian, the Laptev, the Kara, and the White seas. To its east, the seas of the Pacific ocean: the Bering Sea, the Sea of Japan, and the Sea of Okhotsk. To its south, the Black Sea, and the Caspian Sea, which is technically not a sea, but the world's largest lake by surface area. And finally, to its east, we add the Gulf of Finland of the Baltic Sea. Russia is a transcontinental country, and the approximate division of the country is defined by the Ural Mountain range, which cuts through the western section of the country. To the west is European Russia, where most of Russia's major cities and people are, and to the east is the region of Siberia, a vast area of permafrost that takes up all of northern Asia - containing more than 70% of the land but about 30% of the population.<br><br>Everything really is bigger in Russia! Its highest point, Mount Elbrus, is the tallest peak on the continent of Europe standing 5,642 m tall in the Caucasus mountains. Not accounting for the Caspian Sea, which Russia only partially covers, the largest lake in Russia is Lake Baikal, which is also the largest freshwater lake in the world by volume. It has more water than all 5 of the Great Lakes, combined! Russia is also home to, not one, but two of the world's largest subdivisions - Sakha Republic and Krasnoyarsk Krai. Sakha Republic by itself, if it were a country, would be the 8th largest country in the world! Russia's longest river is the Yenisei River, with other close candidates being the Lena, the Ob, and the Amur. These rivers dwarf the longest river in Europe, the Volga, which is in fact also in Russia.`,
+        Turkey: `The country of Türkiye is one of the few transcontinental countries on the planet. Throughout its history, it has served as a bridge linking the two continents. It is located mostly in Asia, mainly on the peninsula known as Anatolya, with a tiny northwestern peninsula in Europe, but is often considered as part of Europe because of its cultural ties with it. The two parts of Türkiye are separated by the Bosphorus Strait, the Sea of Marmara, and the Dardanelles Strait, all in its northwestern region. To its north lies the Turkish province of East Thrace, the only European part of Türkiye. The Bosphorus Strait runs right through the huge city of Istanbul, Türkiye's financial capital and most historic city, making Istanbul the world's only transcontinental major city! This system of water also connects the Black Sea to the Mediterranean Sea.<br><br>Türkiye shares land borders with Iran, Iraq, Armenia, Georgia, Syria, and a tiny border with Azerbaijan in Asia. In Europe, it borders <country onclick="getCountry('Greece')">Greece</country> and <country onclick="getCountry('Bulgaria')">Bulgaria</country>. It also shares a disputed border in the northern regions of <country onclick="getCountry('Cyprus')">Cyprus</country>, which it claims as its territory of the Turkish Republic of Northern Cyprus. The region is not internationally recognized, and most countries recognize it as part of Cyprus. Türkiye has a long coastline on the Black Sea to the North, and a few islands in the Aegean Sea, along with more coastline south on the Mediterranean Sea.<br><br>Türkiye's highest point is Mount Ararat, or the Great Ararat standing 5,137 m in the country's eastern regions. According to a popular biblical legend, the peak of Mt. Ararat is said to be where the legendary Noah's Ark landed after the "great flood." Türkiye is mainly a mountainous country, and most of its eastern and central parts are located on elevated highlands, plateaus, and mountain ranges. But most of its coastal areas, especially on the north, south, and west, are where the mountain ridges gradually change into plains, where most of Türkiye's cities are.`,
+    
         };
     let geoimg = {
-
+        Russia: "https://mf.b37mrtl.ru/rbthmedia/images/2021.10/original/61607f5415e9f978ec464b46.jpg",
+        Turkey: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnD7PyJ5nTcFvz9ADOZ0TJwprIYyo0iLBTATzDQwIe7djojPSktSnQeTA&s=10",
+    
        };
     let topcities = {
-
+        Russia1: `Moscow <p style="font-size:12px;margin-top:-5px;">Москва</p>`, Russia2: `Saint Petersburg <p style="font-size:12px;margin-top:-5px;">Санкт-Петербург</p>`, Russia3: `Novosibirsk <p style="font-size:12px;margin-top:-5px;">Новосибирск</p>`, Russia4: `Yekaterinburg <p style="font-size:12px;margin-top:-5px;">Екатеринбург</p>`, Russia5: `Kazan <p style="font-size:12px;margin-top:-5px;">Казань</p>`, Russia6: `Kransnoyarsk <p style="font-size:12px;margin-top:-5px;">Красноярск</p>`, 
+        Russiaimg1: "https://upload.wikimedia.org/wikipedia/commons/7/75/Moscow-City_04.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", Russiaimg2: "https://www.tripsavvy.com/thmb/pJajvw4Qf3dy2XsQqVw2kiIx15U=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-600201788-5c8e8a1bc9e77c00014a9d8c.jpg", Russiaimg3: "https://russiaeguide.com/wp-content/uploads/2021/12/in_article_8eced40325.jpg", Russiaimg4: "https://discoverrussia.travel/upload/iblock/1b8/h73suue7p9s1g1pjophv98z3sm48lujv.webp", Russiaimg5: "https://discoverrussia.travel/upload/iblock/255/f3kazpp56j7i89qcx42rozf20kbvb29y.webp", Russiaimg6: "https://upload.wikimedia.org/wikipedia/commons/f/fe/Krasnoyarsk_rail_station.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", 
+        Turkey1: `Istanbul`, Turkey2: `Ankara`, Turkey3: `İzmir`, Turkey4: `Bursa`, Turkey5: `Adana`, Turkey6: `Gaziantep`, 
+        Turkeyimg1: `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzh7pUUdqRd7fa6ov6uHmuwxyDk4lO1H2eAFd8oDHBAeyXto1gKAS2PUYo&s=10`, Turkeyimg2: `https://www.advantour.com/img/turkey/images/ankara.jpg`, Turkeyimg3: `https://images.trvl-media.com/place/1665/92957a58-1388-450c-a156-382858107f84.jpg`, Turkeyimg4: `https://storage.googleapis.com/goturkiye-tga-local/goturkiye-content-blog-cultural-capital-of-the-turkish--4.webp`, Turkeyimg5: `https://cdnp.flypgs.com/files/Sehirler-long-tail/Adana/adana.jpg`, Turkeyimg6: `https://media.cntravellerme.com/photos/695223786f14093b1cfa998c/3:2/w_1902,h_1268,c_limit/Screenshot%202025-12-29%20at%2010.45.03%E2%80%AFAM.png`, 
+        India1: `Mumbai<p style="font-size:12px;margin-top:-5px;">मुंबई</p>`, India2: `Delhi<p style="font-size:12px;margin-top:-5px;">दिल्ली</p>`, India3: `Kolkata<p style="font-size:12px;margin-top:-5px;">কলকাতা</p>`, India4: `Chennai<p style="font-size:12px;margin-top:-5px;">சென்னை</p>`, India5: `Bengaluru<p style="font-size:12px;margin-top:-5px;">ಬೆಂಗಳೂರು</p>`, India6: `Hyderabad<p style="font-size:12px;margin-top:-5px;">హైదరాబాద్</p>`, 
+        Indiaimg1: `https://images.tourscanner.com/wp-content/uploads/2022/07/fun-and-unusual-things-to-do-in-Mumbai.jpg`, Indiaimg2: `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfDI6UgicYp0t_TBDbrOG2hFsJNDBmUHZpxgbOdACbUcG8bf66niRD6yBg&s=10`, Indiaimg3: `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS01edsW5VewSMVdYT3c-0xm2s3m5cHjwJil4w4pJMQwhRTEYh9Q-2TW0Q&s=10`, Indiaimg4: `https://www.agoda.com/wp-content/uploads/2024/03/Chennai-India-1049x700.jpg`, Indiaimg5: `https://aem-all.accor.com/content/dam/destinations/asia-and-middle-east/in/bangalore/aja_p_6802-88.jpg`, Indiaimg6: `https://www.cathaypacific.com/content/dam/focal-point/cx/inspiration/2024/12/The_top_8_places_to_visit_in_Hyderabad-Hyderabad_Blues-Amith_Nag_Photography-Gettyimages-HERO.renditionimage.900.600.jpg`, 
         };
     let etymology = {
-
+        Russia: `The word <i>Russia</i> almost certainly comes from the word <i>Rus</i>. But we have not yet been able to figure out where the word <i>Rus</i> originates. The most popular theory is that it comes from the <i>Vikings</i>, and specifically the <i>Varangians</i>, a group of Norse warriors who are thought to have first settled and ruled a Slavic settlement in Eastern Europe. They are thought to have established the <i>Kievan Rus</i>, one of the first kingdoms we know of in Eastern Europe, situated in what is now <country onclick="getCountry('Ukraine')">Ukraine</country> and Russia. Some believe the word <i>Rus</i> might have come from the <i>Ros river</i>, a tributary of the <i>Dnieper river</i>, a major river in that area. <i>Russia</i>, or <b>Россия</b> (<i>Rossiya</i>) in Russian, just means <i>land of the Rus</i>.`,
+        Russiaimg: `https://upload.wikimedia.org/wikipedia/commons/f/f1/Location_of_Kyivan_Rus.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original`,
+        Turkey: `Türkiye, formerly Turkey, is obviously <i>not</i> named after the bird, turkey. During the middle ages, in the times of the great <i>Ottoman Empire</i> based in today's Türkiye, the empire was often alternatively called the <i>Turkish Empire</i>. The English name comes from the Latin <i>Turquia</i>, named after the ancient <i>Türk</i> tribe that inhabited the land. Linguists have a few theories of where the word <i>Türk</i> comes from. The <i>Turkic people</i> originated from Central Asia, in areas like today's Kazakhstan, Mongolia, and western China. The origin of the word might be there, with a term similar to <i>türk</i> being given to the people living in the mountains of northwestern China: the Altai mountains. It is said to be derived from the ancient Chinese word for <i>helmet</i>, describing the shape of the mountain the Chinese worked in. In 2022, Turkey officially changed its name to Türkiye as a name that better represents Turkish culture, and for it to not be associated with the English name of the bird, although the name Turkey is still often used in everyday language.`,
+        Turkeyimg: `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0a4lOliQFd0yPrFWunV50pgH9pBOA9Mk76b1p4LlbLA&s=10`,
+    
         };
     let languages = {
-        
+        Russia: `The only official language of the country of Russia is <i>Russian</i>, although because of its massive size, there are several more regional languages and hundreds of dialects, a lot of which are official in its republics (subdivisions). Russian is an <i>Indo-European</i> language of the <i>Slavic Language Branch</i>. It is written in the <i>Cyrillic</i> script, a script based on the Greek alphabet, designed by St. Cyril for Slavic languages, and promoted by missionaries across the Slavic world. A lot of Cyrillic alphabets resemble the Latin alphabet, but their representative sounds are completely different. The the Russian alphabet contains more letters than the English alphabet. The Russian language is based on, and influenced heavily by, a language called <i>Old Church Slavonic</i>, which is the ancestral language for several Slavic languages. Some popular regional languages include <i>Tatar</i> of the subdivision of <i>Tatarstan</i>, <i>Yakut</i> spoken mainly in the <i>Sakha Republic</i>, and <i>Chechen</i>, spoken in the northern Caucasus region. There are more than 20 regional official languages in Russia. All of these regional languages also come from completely different language families, like <i>Uralic</i> or <i>Turkic</i>, so their sounds and grammatical structures are completely different, and are not at all intellegible!`,
+        Russiaimg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi-wkaajSz98T2HgRGUWwbmS4wPfidCnO2GSOqUhcZT_gDWgYf-ez2hoUL&s=10",
+        Russiatable: `
+        <tr>
+            <th>English</th>
+            <th>Russian</th>
+            <th>Tatar</th>
+            <th>Chechen</th>
+            <th>Yakut</th>
+        </tr>
+        <tr>
+           <td>Hello</td>
+           <td><p style="margin-top:10px;">Привет</p><p style="font-size:10px;margin-top:-13px;">Privet</p></td>
+           <td><p style="margin-top:10px;">Сәлам</p><p style="font-size:10px;margin-top:-13px;">Sälam</p></td>
+           <td><p style="margin-top:10px;">Маршалла хуьлда</p><p style="font-size:10px;margin-top:-13px;">Marşalla Xülda</p></td>
+           <td><p style="margin-top:10px;">Дорообо</p><p style="font-size:10px;margin-top:-13px;">Doroobo</p></td>
+        </tr>
+        <tr>
+            <td>One, Two, Three</td>
+            <td><p style="margin-top:10px;">Один два три</p><p style="font-size:10px;margin-top:-13px;">Odin, Dva, Tri</p></td>
+            <td><p style="margin-top:10px;">Бер, ике, өч</p><p style="font-size:10px;margin-top:-13px;">Ber, Ike, Öč</p></td>
+            <td><p style="margin-top:10px;">Цхьаъ, Шиъ, Кхоъ</p><p style="font-size:10px;margin-top:-13px;">Cẋa', Şi', Qo'</p></td>
+            <td><p style="margin-top:10px;">Биир, Икки, Үс</p><p style="font-size:10px;margin-top:-13px;">Biir, Ikki, Üs</p></td>
+        </tr>
+        `,
+        Turkey: `<i>Turkish</i> is the official and most spoken language of Türkiye, among other regional and immigrant languages. Turkish comes from the <i>Turkic Language Family</i>, which is distinct from most European languages. There are barely any languages spoken on the continent of Europe that come from the <i>Turkic family</i>, as it originates somewhere in Central Asia. The span of the language family goes from Siberia all the way to Turkey, and the closest relatives of Turkish are neighbouring languages like Azerbaijani. Turkish, however, is written using the Latin alphabet, but it added its own modified letters with accents to its alphabet to suit its sounds better. For example, the Turkish alphabet has both the normal "i", and an i without a dot (ı), which are distinct letters with different sounds! Aside from Turkish, a really common regional language is <i>Kurdish</i>, spoken across the region of <i>Kurdistan</i>, that includes eastern parts of Turkey. The Kurdish language originated in northwestern Iran, and, unlike Turkish, is an <i>Indo-European</i> language, meaning it has more similarities to English than to Turkish! Arabic is also commonly used, especially more my immigrants from neighbouring countries. Arabic is one of the most spoken languages in the world, and is written right-to-left, unlike most global languages. Greek used to be a widely spoken language in western regions of Turkey, but is fading out today, with only a few communities around the Aegean Sea speaking it.`,
+        Turkeyimg: "https://ptimages.s3.eu-west-2.amazonaws.com/img/media_photos/turkish-flag_on_the_water-jpg.webp",
+        Turkeytable: `
+        <tr>
+            <th>English</th>
+            <th>Turkish</th>
+            <th>Kurdish</th>
+            <th>Arabic</th>
+        </tr>
+        <tr>
+           <td>Hello</td>
+           <td>Merhaba</td>
+           <td>Slav</td>
+           <td><p style="margin-top:10px;">مرحبًا</p><p style="font-size:10px;margin-top:-13px;">Mrhban</p></td>
+        </tr>
+        <tr>
+            <td>One, Two, Three</td>
+            <td>Bir, Iki, Üç</td>
+            <td>Yek, Du, Sê</td>
+            <td><p style="margin-top:10px;">واحد اثنين ثلاثة</p><p style="font-size:10px;margin-top:-13px;">Wahid, Aithnayn, Thalatha</p></td>
+        </tr>
+        `,
+    
     };
     let tohide;
     if (countryname == 'Cyprus') {
@@ -624,27 +962,27 @@ function back() {
     </div>
     <div id="cities2" class="cities2">
         <img id="cityimg2" class="cityimgs" src="https://static.vecteezy.com/system/resources/previews/028/244/386/large_2x/a-view-of-the-city-skyline-from-a-high-rise-building-in-dhaka-bangladesh-photo.jpg">
-        <h3 id="city2">Dhaka</h3>
+        <h3 id="city2">Dhaka<p style="margin-bottom:-11px;font-size:12px;margin-top:-5px;">ঢাকা</p></h3>
         <p id="desc2">The capital and, by far, the largest city of Bangladesh, and the most populous Bengali-speaking city in the world</p>
     </div>
      <div id="cities3" class="cities3">
         <img  id="cityimg3" class="cityimgs" src="https://www.advantour.com/img/japan/images/tokyo.jpg">
-        <h3 id="city3">Tokyo</h3>
+        <h3 id="city3">Tokyo<p style="margin-bottom:-14px;font-size:12px;margin-top:-5px;">東京</p></h3>
         <p id="desc3">Home to more than 30 million people, Tokyo is the capital of Japan and home to the scenic Mount Fuji.</p>
     </div>
      <div id="cities4" class="cities4">
         <img  id="cityimg4" class="cityimgs" src="https://cdn.britannica.com/37/189837-050-F0AF383E/New-Delhi-India-War-Memorial-arch-Sir.jpg">
-        <h3 id="city4">Delhi</h3>
+        <h3 id="city4">Delhi<p style="margin-bottom:-11px;font-size:12px;margin-top:-5px;">दिल्ली</p></h3>
         <p id="desc4">Often mistaken for the capital of <abbr title="India"><b style="cursor:pointer;" onclick="getCountry('India')">India</b></abbr>, which is New Delhi. Delhi is the largest city in India, home to about 30 million people.</p>
     </div>
      <div id="cities5" class="cities5">
         <img id="cityimg5"  class="cityimgs" src="https://www.grayline.com/wp-content/uploads/2026/02/shutterstock_1488846827-scaled.jpg">
-        <h3 id="city5">Shanghai</h3>
+        <h3 id="city5">Shanghai<p style="margin-bottom:-14px;font-size:12px;margin-top:-5px;">上海</p></h3>
         <p id="desc5">One of the largest cities in <abbr title="China"><b style="cursor:pointer;" onclick="getCountry('China')">China</b></abbr>, and the country's global financial hub.</p>
     </div>
      <div id="cities6" class="cities6">
         <img id="cityimg6"  class="cityimgs" src="https://www.revigorate.com/images/landscape-of-urban-architecture-guangzhou-china.jpg">
-        <h3 id="city6">Guangzhou</h3>
+        <h3 id="city6">Guangzhou<p style="margin-bottom:-14px;font-size:12px;margin-top:-5px;">廣州</p></h3>
         <p id="desc6">Located on the Pearl River Delta, it is the largest of the cities in the largest urban agglomeration in the world.</p>
     </div>
 </div>
@@ -672,19 +1010,274 @@ function back() {
 </div>
 <script>
     let area = {
-      
+      1: "2,973,193",
+2: "9,326,410",
+3: "1,811,569",
+4: "856,692",
+5: "130,170",
+6: "16,377,742",
+7: "364,485",
+8: "298,170",
+9: "310,070",
+10: "1,531,595",
+11: "769,632",
+12: "510,890",
+13: "653,508",
+14: "96,920",
+15: "437,367",
+16: "652,230",
+17: "527,968",
+18: "425,400",
+19: "328,657",
+20: "2,149,690",
+21: "143,351",
+22: "120,408",
+23: "185,887",
+24: "64,630",
+25: "32,260",
+26: "2,699,700",
+27: "176,515",
+28: "88,802",
+29: "83,600",
+30: "141,510",
+31: "82,629",
+32: "21,497",
+33: "230,800",
+34: "469,930",
+35: "191,801",
+36: "1,073",
+37: "744",
+38: "10,230",
+39: "6,000",
+40: "309,500",
+41: "17,818",
+42: "69,700",
+43: "1,553,556",
+44: "11,586",
+45: "28,203",
+46: "760",
+47: "14,874",
+48: "9,241",
+49: "38,394",
+50: "33",
+51: "298",
+52: "5,265",
     };
     let pop = {
-       
+       1: "1,476,625,576",
+2: "1,412,914,089",
+3: "287,886,782",
+4: "259,299,792",
+5: "177,818,044",
+6: "143,394,458",
+7: "122,427,731",
+8: "117,724,472",
+9: "102,177,431",
+10: "93,168,497",
+11: "87,926,082",
+12: "71,559,614",
+13: "55,184,819",
+14: "51,600,388",
+15: "48,007,437",
+16: "45,047,068",
+17: "42,961,653",
+18: "37,724,223",
+19: "36,385,115",
+20: "35,165,787",
+21: "29,629,410",
+22: "26,633,691",
+23: "26,472,497",
+24: "23,348,315",
+25: "23,011,292",
+26: "21,083,626",
+27: "18,051,219",
+28: "11,589,532",
+29: "11,574,682",
+30: "10,978,598",
+31: "10,454,855",
+32: "9,647,689",
+33: "7,974,018",
+34: "7,736,632",
+35: "7,400,464",
+36: "7,378,602",
+37: "5,905,748",
+38: "5,897,467",
+39: "5,692,790",
+40: "5,671,458",
+41: "5,102,773",
+42: "3,804,642",
+43: "3,556,798",
+44: "3,173,559",
+45: "2,930,915",
+46: "1,675,572",
+47: "1,436,923",
+48: "1,382,334",
+49: "802,214",
+50: "723,188",
+51: "531,517",
+52: "469,775",
     };
     let names = {
-      
+      1: "India",
+2: "China",
+3: "Indonesia",
+4: "Pakistan",
+5: "Bangladesh",
+6: "Russia",
+7: "Japan",
+8: "Philippines",
+9: "Vietnam",
+10: "Iran",
+11: "Türkiye",
+12: "Thailand",
+13: "Myanmar",
+14: "South Korea",
+15: "Iraq",
+16: "Afghanistan",
+17: "Yemen",
+18: "Uzbekistan",
+19: "Malaysia",
+20: "Saudi Arabia",
+21: "Nepal",
+22: "North Korea",
+23: "Syria",
+24: "Sri Lanka",
+25: "Taiwan",
+26: "Kazakhstan",
+27: "Cambodia",
+28: "Jordan",
+29: "UAE",
+30: "Tajikistan",
+31: "Azerbaijan",
+32: "Israel",
+33: "Laos",
+34: "Turkmenistan",
+35: "Kyrgyzstan",
+36: "Hong Kong",
+37: "Singapore",
+38: "Lebanon",
+39: "Palestine",
+40: "Oman",
+41: "Kuwait",
+42: "Georgia",
+43: "Mongolia",
+44: "Qatar",
+45: "Armenia",
+46: "Bahrain",
+47: "Timor-Leste",
+48: "Cyprus",
+49: "Bhutan",
+50: "Macao",
+51: "Maldives",
+52: "Brunei",
     };
     let dens = {
-       
+       1: "497",
+2: "151",
+3: "159",
+4: "303",
+5: "1,366",
+6: "9",
+7: "336",
+8: "395",
+9: "330",
+10: "61",
+11: "114",
+12: "140",
+13: "84",
+14: "532",
+15: "110",
+16: "69",
+17: "81",
+18: "89",
+19: "111",
+20: "16",
+21: "207",
+22: "221",
+23: "142",
+24: "361",
+25: "713",
+26: "8",
+27: "102",
+28: "131",
+29: "138",
+30: "78",
+31: "127",
+32: "449",
+33: "35",
+34: "16",
+35: "39",
+36: "6,877",
+37: "7,935",
+38: "576",
+39: "949",
+40: "18",
+41: "286",
+42: "55",
+43: "2",
+44: "274",
+45: "104",
+46: "2,205",
+47: "97",
+48: "150",
+49: "21",
+50: "21,981",
+51: "1,784",
+52: "89",
     };
     let countrynames = {
-       
+       1: "India",
+2: "China",
+3: "Indonesia",
+4: "Pakistan",
+5: "Bangladesh",
+6: "Russia",
+7: "Japan",
+8: "Philippines",
+9: "Vietnam",
+10: "Iran",
+11: "Turkey",
+12: "Thailand",
+13: "Myanmar",
+14: "SouthKorea",
+15: "Iraq",
+16: "Afghanistan",
+17: "Yemen",
+18: "Uzbekistan",
+19: "Malaysia",
+20: "SaudiArabia",
+21: "Nepal",
+22: "NorthKorea",
+23: "Syria",
+24: "SriLanka",
+25: "Taiwan",
+26: "Kazakhstan",
+27: "Cambodia",
+28: "Jordan",
+29: "UAE",
+30: "Tajikistan",
+31: "Azerbaijan",
+32: "Israel",
+33: "Laos",
+34: "Turkmenistan",
+35: "Kyrgyzstan",
+36: "HongKong",
+37: "Singapore",
+38: "Lebanon",
+39: "Palestine",
+40: "Oman",
+41: "Kuwait",
+42: "Georgia",
+43: "Mongolia",
+44: "Qatar",
+45: "Armenia",
+46: "Bahrain",
+47: "TimorLeste",
+48: "Cyprus",
+49: "Bhutan",
+50: "Macao",
+51: "Maldives",
+52: "Brunei",
     };
     let gdppc = {
         
@@ -694,14 +1287,14 @@ function back() {
     };
     let tr = "";
     let i = 1;
-    while (i < 48) {
+    while (i < 52) {
         tr += `<tr id="` + i + `">
      </tr>`;
      i++;
     };
     document.getElementById('list').innerHTML += tr;
     let n = 1;
-    while (n < 48) {
+    while (n < 52) {
         document.getElementById(n).innerHTML = `<td>` + n + `</td>
         <td id="names" onclick="getCountry('` + countrynames[n] + `')" style="text-align:left;cursor:pointer;" width="19%"><a href="#back" style="text-decoration:none;">` + names[n] + `</a></td>
         <td width="16%">` + pop[n] + `</td>

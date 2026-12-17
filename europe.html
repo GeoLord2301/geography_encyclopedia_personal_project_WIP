@@ -301,6 +301,7 @@
 <hr style="margin:50px 0;">
 <a id="back" onclick="back()" href="map.html" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:20px;text-decoration:none;">< Maps</a>
 <input id="searchbar" list="searchcountry" style="margin-left:18px;width:250px;color:rgb(18, 143, 87);border:2px dashed white;border-radius:100px;padding:10px;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif" type="text" placeholder="search for a country in europe">
+<button id="searchbtn" style="margin-left:-37px;background-color:rgb(18, 143, 87);border-radius:100000000px;border:none;padding:7px;padding-left:9px;padding-right:9px;"><img src="https://uxwing.com/wp-content/themes/uxwing/download/user-interface/search-magnifying-glass-white-icon.png" height="12px" width="12px"></button>
 <script>
     const randomized = {
         1: `search for a country in europe`,
@@ -366,7 +367,26 @@
 <script>
 const searchcountries = ['Albania', 'Andorra', 'Austria', 'Belarus', 'Belgium', 'Bosnia and Herzegovina', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Iceland', 'Ireland', 'Italy', 'Kosovo', 'Latvia', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Malta', 'Moldova', 'Monaco', 'Montenegro', 'Netherlands', 'North Macedonia', 'Norway', 'Poland', 'Portugal', 'Romania', 'Russia', 'San Marino', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'Turkey', 'Ukraine', 'United Kingdom', 'Vatican City',]
 const input = document.getElementById('searchbar');
-    input.addEventListener("keypress", function(enter) {
+const button = document.getElementById('searchbtn');
+
+    button.addEventListener("click", function(enter) {
+    
+        if (searchcountries.includes(input.value)) {
+            if (input.value == "Bosnia and Herzegovina") {
+                getCountry('BosniaAndHerzegovina');
+            } else  if (input.value == "United Kingdom") {
+                getCountry('UK');
+            } else {
+            let value = input.value;
+            let refinedvalue = value.replace(" ", "")
+            getCountry(refinedvalue);
+            };
+        } else {
+        alert("Please select a country from the list provided.");
+        };
+    });
+
+    input.addEventListener("keydown", function(enter) {
     
     if (event.key === "Enter") {
         if (searchcountries.includes(input.value)) {
@@ -400,7 +420,7 @@ const input = document.getElementById('searchbar');
     </tr>
     <tr>
         <td title="Click to copy text" id="area" style="cursor:pointer" onclick="copyarea()">10,186,000</td>
-        <td title="Click to copy text" id="gdp" style="cursor:pointer" onclick="copygdp()">US $32.3Tr</td>
+        <td title="Click to copy text" id="gdp" style="cursor:pointer" onclick="copygdp()">US $32.3 trillion</td>
         <td title="Click to copy text" id="pop" style="cursor:pointer" onclick="copypop()">743,482,361</td>
         <td style="cursor:pointer" onclick="copycap()" id="cap">44 full, 3 partial</td>
     </tr>
@@ -1611,7 +1631,7 @@ function back() {
     </div>
     <div id="cities2" class="cities2">
         <img id="cityimg2" class="cityimgs" src="https://visitrussia.com/assets/thumbnails/c8/c88ace4f8410d5d87abfd0cb6d68363e.jpg">
-        <h3 id="city2">Moscow</h3>
+        <h3 id="city2">Moscow <p style="font-size:12px;margin-top:-5px;margin-bottom:-10px;">Москва</p></h3>
         <p id="desc2">The capital city of <country onclick="getCountry('Russia')">Russia</country>, known for its famous St. Basil's Cathedral</p>
     </div>
      <div id="cities3" class="cities3">
@@ -1631,7 +1651,7 @@ function back() {
     </div>
      <div id="cities6" class="cities6">
         <img id="cityimg6"  class="cityimgs" src="https://www.aviontourism.com/images/1920-1920-fix/f753f1cc-40c9-4aef-8cd7-f1cf4c2ff68a">
-        <h3 id="city6">Saint Petersburg</h3>
+        <h3 id="city6">Saint Petersburg <p style="margin-bottom:-10px;font-size:12px;margin-top:-5px;">Санкт-Петербург</p></h3>
         <p id="desc6">The second largest city in <country onclick="getCountry('Russia')">Russia</country>, it was formerly called Leningrad</p>
     </div>
 </div>
